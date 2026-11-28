@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:43 UTC"</script>
+<script>window.APPV="28/11 17:47 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3392,6 +3392,52 @@ viewEvo=function(){
 '#root .seg[aria-label="Período"] button,#root .seg[aria-label="Métrica"] button{flex:0 0 auto;min-height:30px;padding:2px 2px 6px;margin-bottom:-1px;font-size:12px;letter-spacing:.02em;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted)}'+
 '#root .seg[aria-label="Período"] button[aria-pressed=true],#root .seg[aria-label="Métrica"] button[aria-pressed=true]{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}';
 document.head.appendChild(st)})();
+/* ---- add47: carga "por lado" (anilhas de cada lado). Você digita o peso de um lado; gráficos e volume usam o total (x2) ---- */
+S.side=lsGet('pw2-side')||{};
+function saveSide(){lsSet('pw2-side',S.side)}
+var entDateMap=typeof WeakMap!=='undefined'?new WeakMap():null;
+function entDate(e){
+  if(!entDateMap)return '';
+  var d=entDateMap.get(e);if(d)return d;
+  sesIds().forEach(function(id){var en=S.ses[id].entries||{};for(var k in en)entDateMap.set(en[k],S.ses[id].date)});
+  return entDateMap.get(e)||todayIso;
+}
+function sideMul(name,date){var c=S.side[name];return c&&c.on&&date>=(c.since||'0000-00-00')?2:1}
+var _ds47=doneSets;
+doneSets=function(e){
+  var o=_ds47(e);
+  if(!e||!e.n||!S.side[e.n]||!S.side[e.n].on)return o;
+  var m=sideMul(e.n,entDate(e));
+  if(m>1)o.forEach(function(s){s.sk=m;s.m=(s.m||1)*m});
+  return o;
+};
+maxKg=function(sets){var raw=S._raw;return sets.reduce(function(a,s){return Math.max(a,s.kg*(raw?1:(s.sk||1)))},0)};
+var _sg47=suggest;
+suggest=function(){S._raw=true;try{return _sg47.apply(this,arguments)}finally{S._raw=false}};
+function sideCtl(name){
+  var c=S.side[name]||{},on=!!c.on;
+  return '<div class="sidectl"><button class="chip" data-act="sidetog" data-n="'+esc(name)+'" aria-pressed="'+on+'">Carga por lado</button>'+
+   (on?'<label class="sidedt">a partir de <input type="date" data-f="sidesince" data-n="'+esc(name)+'" value="'+esc(c.since||todayIso)+'" max="'+todayIso+'"></label>':'')+'</div>';
+}
+var _va47=viewActive;
+viewActive=function(){return _va47().replace(/(<h2 class="big">([^<]*)<\/h2>)/,function(m,h,n){var nm=n.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");return h+sideCtl(nm)})};
+var _ve47=viewEvo;
+viewEvo=function(){
+  var h=_ve47();
+  return h.replace(/(<select id="ev-ex"[\s\S]*?<\/select><\/label>)(<div class="seg" role="group" aria-label="Métrica">)/,function(m,a,b){var ex=(S.ev&&S.ev.ex)||'';return ex?a+sideCtl(ex)+b:m});
+};
+var _fc47=fatClick;
+fatClick=function(a,b){
+  if(a==='sidetog'){var n=b.dataset.n,c=S.side[n]||(S.side[n]={on:false,since:todayIso});c.on=!c.on;if(c.on&&!c.since)c.since=todayIso;saveSide();render();return true}
+  return _fc47(a,b);
+};
+document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.f==='sidesince'){var n=t.dataset.n;if(S.side[n]&&t.value){S.side[n].since=t.value;saveSide();render()}}});
+(function(){var st=document.createElement('style');st.textContent=
+'#root .sidectl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}#root .sidectl .chip{min-height:30px;padding:0 12px;font-size:12px}'+
+'#root .sidedt{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}#root .sidedt input{width:130px;min-height:30px;font-size:13px;padding:2px 6px;margin:0}'+
+'#root .sidenote{font-size:12px;margin:0 0 8px}';
+document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='#root .grow{padding:1px 0;grid-template-columns:118px 1fr auto;gap:8px}';document.head.appendChild(st)})();
 
 render();
 
