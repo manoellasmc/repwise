@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 16:35 UTC"</script>
+<script>window.APPV="28/11 16:40 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3237,6 +3237,54 @@ fatClick=function(a,b){
   if(a==='ms'){S.ms[b.dataset.k]=!S.ms[b.dataset.k];render();return true}
   return _fc42(a,b);
 };
+/* ---- add43: configuração do ciclo no Perfil; status do ciclo (dia, fase, o que esperar) em Corpo e metas ---- */
+var _cyCfg43=cyCard;
+cyCard=function(){return ''};
+function cyCfgCard(){
+  var h=_cyCfg43();
+  h=h.replace(/<label class="field">PRIMEIRO DIA DA ÚLTIMA MENSTRUAÇÃO<input([^>]*)><\/label>/,'<div class="cyline"><span>Primeiro dia da última menstruação</span><input $1></div>');
+  h=h.replace(/<div class="sub">Hoje: <b>dia[\s\S]*?<\/div>/,'');
+  h=h.replace(/<div class="sub">Informe a data para ver o dia do ciclo\.<\/div>/,'');
+  return h;
+}
+var _vp43=viewPerfil;
+viewPerfil=function(){
+  var r=_vp43(),k=r.indexOf('Seus dados');
+  if(k<0)return r+cyCfgCard();
+  var c=r.lastIndexOf('<div class="card"',k);
+  return c<0?r+cyCfgCard():r.slice(0,c)+cyCfgCard()+r.slice(c);
+};
+function cyExpect(ci){
+  var p=ci.ph;
+  if(p==='menstruação')return {t:'Menstruação',f:'Pode variar. Muita gente mantém a força normal; se sentir cólica ou cansaço, reduzir a carga é válido.',e:'Costuma ser mais baixa nos primeiros dias e melhorar ao longo da fase.',d:'Pode haver cansaço ou desconforto. Ouça o corpo e, se precisar, marque o treino como “dia mais pesado”.'};
+  if(p==='fase folicular')return {t:'Fase folicular',f:'Tende a subir. Costuma ser uma boa fase para treinar forte e tentar mais carga.',e:'Em geral crescente, com mais energia a cada dia.',d:'Costuma ser boa, com mais vontade de treinar e recuperação mais fácil.'};
+  if(p.indexOf('meio')===0)return {t:'Meio do ciclo (ovulação estimada)',f:'Para muitas mulheres é o pico de força e de desempenho.',e:'Costuma estar alta.',d:'Em geral ótima. Capriche no aquecimento, principalmente do joelho, pois algumas pessoas sentem as articulações mais soltas nessa fase.'};
+  return {t:'Fase lútea (pré-menstrual)',f:'Pode se manter no começo e cair perto da menstruação. Cargas um pouco menores podem ser suficientes.',e:'Tende a diminuir aos poucos, com mais cansaço no fim da fase.',d:'Pode oscilar, com mais fome e retenção de líquido. O peso na balança pode subir sem ser gordura.'};
+}
+function cyStatus(){
+  var c=S.cy,ci=cyInfo(todayIso),h='<div class="card"><div class="pad cmp">'+hintTitle('cystat','Ciclo menstrual','Estimativa por calendário, a partir da data que você informou no Perfil. É uma tendência geral e seu corpo pode ser diferente. Não é orientação médica, e o app não muda seu treino sozinho.');
+  if(!c.on||!c.start||!ci){
+    return h+'<div class="sub">Acompanhamento do ciclo desligado ou sem data.</div><button class="btn block" data-act="view" data-v="perfil">Configurar no Perfil</button></div></div>';
+  }
+  var x=cyExpect(ci),left=ci.len-ci.day+1;
+  h+='<div class="cyhead"><div class="cybig">Dia '+ci.day+'<span> de '+ci.len+'</span></div><div class="cyph">'+esc(x.t)+'</div></div>';
+  h+='<div class="sub">Próxima menstruação prevista em cerca de '+left+(left===1?' dia':' dias')+'.</div>';
+  h+='<div class="cyex"><div><b>Força</b><span>'+esc(x.f)+'</span></div><div><b>Energia</b><span>'+esc(x.e)+'</span></div><div><b>Disposição</b><span>'+esc(x.d)+'</span></div></div>';
+  if(ci.late)h+='<div class="note">Já passou um ciclo inteiro desde a data registrada. Atualize no Perfil quando a próxima menstruação vier.</div>';
+  return h+'</div></div>';
+}
+var _vs43=viewSaude;
+viewSaude=function(){var r=_vs43();if(S.sau!=='corpo')return r;var k=r.indexOf('<div class="card"');return k<0?r+cyStatus():r.slice(0,k)+cyStatus()+r.slice(k)};
+(function(){var st=document.createElement('style');st.textContent=
+'#root .cyline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin:8px 0}'+
+'#root .cyline span{flex:1 1 0;min-width:0;font-size:13px;line-height:1.3}'+
+'#root .cyline input{flex:0 0 auto;width:136px;min-width:0;max-width:50%;font-size:14px;padding:8px 8px;margin:0}'+
+'#root .cyhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 2px}'+
+'#root .cybig{font-size:28px;font-weight:800;color:var(--accent)}#root .cybig span{font-size:14px;font-weight:600;opacity:.7}'+
+'#root .cyph{font-weight:700}'+
+'#root .cyex{display:flex;flex-direction:column;gap:10px;margin-top:10px}'+
+'#root .cyex div{display:flex;flex-direction:column;gap:2px}#root .cyex b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}#root .cyex span{font-size:14px;line-height:1.4}';
+document.head.appendChild(st)})();
 
 render();
 
