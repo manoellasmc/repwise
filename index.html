@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 18:01 UTC"</script>
+<script>window.APPV="28/11 18:06 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3451,6 +3451,52 @@ document.head.appendChild(st)})();
 /* Evolução: exercícios em ordem alfabética */
 var _en47=exNames;
 exNames=function(){return _en47().slice().sort(function(a,b){return a.localeCompare(b,'pt-BR',{sensitivity:'base'})})};
+/* ---- add48: corrigir carga e repetições de um exercício direto no detalhe do dia (Histórico / dia passado) ---- */
+S.fix=null;
+function fixKeys(id){var en=(S.ses[id]&&S.ses[id].entries)||{};return Object.keys(en).filter(function(k){var e=en[k];return doneSets(e).length||e.cd})}
+function fixBox(id,k){
+  var e=S.ses[id].entries[k],ds=doneSets(e);
+  var h='<div class="fixbox"><div class="sub" style="margin:0 0 6px">Corrigir séries de '+esc(e.n)+'</div>';
+  ds.forEach(function(q,j){h+='<div class="fixrow"><span>Série '+(j+1)+'</span><input inputmode="decimal" data-f="fixkg" data-i="'+q.i+'" value="'+esc(String(e.sets[q.i].kg==null?'':e.sets[q.i].kg))+'" aria-label="Carga da série '+(j+1)+'"><small>kg</small><input inputmode="numeric" data-f="fixrp" data-i="'+q.i+'" value="'+esc(String(e.sets[q.i].reps==null?'':e.sets[q.i].reps))+'" aria-label="Repetições da série '+(j+1)+'"><small>reps</small></div>'});
+  return h+'<div class="fixact"><button class="btn sm pri" data-act="fixsave">Salvar</button><button class="btn sm" data-act="fixcancel">Cancelar</button><button class="btn sm" data-act="fixall" title="Copiar a carga da primeira série para as outras">Mesma carga em todas</button></div></div>';
+}
+var _sd48=sessDetail;
+sessDetail=function(id){
+  var h=_sd48(id),keys=fixKeys(id),i=0;
+  return h.replace(/<li><div><b>([\s\S]*?)<\/span><\/li>/g,function(m){
+    var k=keys[i++];if(k==null)return m;
+    var e=S.ses[id].entries[k];if(!doneSets(e).length)return m;
+    var open=S.fix&&S.fix.id===id&&S.fix.k===k;
+    var btn='<button class="fixb" data-act="fixopen" data-id="'+esc(id)+'" data-k="'+esc(k)+'" aria-label="Corrigir carga de '+esc(e.n)+'" title="Corrigir carga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>';
+    var r=m.replace('</b>','</b>'+btn);
+    return open?r.replace(/<\/li>$/,fixBox(id,k)+'</li>'):r;
+  });
+};
+hcCard=function(id){return sessDetail(id)};
+var _fc48=fatClick;
+fatClick=function(a,b){
+  if(a==='fixopen'){var id=b.dataset.id,k=b.dataset.k;S.sdo[id]=true;S.fix=(S.fix&&S.fix.id===id&&S.fix.k===k)?null:{id:id,k:k};render();return true}
+  if(a==='fixcancel'){S.fix=null;render();return true}
+  if(a==='fixall'){var kg=document.querySelector('#root [data-f=fixkg]');if(kg)document.querySelectorAll('#root [data-f=fixkg]').forEach(function(x){x.value=kg.value});return true}
+  if(a==='fixsave'){
+    var F=S.fix,e=F&&S.ses[F.id]&&S.ses[F.id].entries[F.k];if(!e){S.fix=null;render();return true}
+    var ok=true;
+    document.querySelectorAll('#root [data-f=fixkg]').forEach(function(x){var v=String(x.value).trim().replace(',','.');if(v===''||isNaN(+v)||+v<0)ok=false});
+    document.querySelectorAll('#root [data-f=fixrp]').forEach(function(x){var v=String(x.value).trim();if(v===''||isNaN(+v)||+v<0)ok=false});
+    if(!ok){alert_fix();return true}
+    document.querySelectorAll('#root [data-f=fixkg]').forEach(function(x){e.sets[x.dataset.i].kg=String(x.value).trim().replace(',','.')});
+    document.querySelectorAll('#root [data-f=fixrp]').forEach(function(x){e.sets[x.dataset.i].reps=String(x.value).trim()});
+    saveSes(F.id);S.fix=null;render();return true;
+  }
+  return _fc48(a,b);
+};
+function alert_fix(){var n=document.querySelector('#root .fixbox .fixerr');if(!n){n=document.createElement('div');n.className='note fixerr';n.textContent='Preencha carga e repetições com números.';var a=document.querySelector('#root .fixbox .fixact');if(a)a.parentNode.insertBefore(n,a)}}
+(function(){var st=document.createElement('style');st.textContent=
+'#root .sdc .sdl li{flex-wrap:wrap}#root .fixb{border:0;background:none;color:var(--muted);padding:2px 6px;margin-left:2px;vertical-align:middle;cursor:pointer}#root .fixb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
+'#root .fixbox{flex:1 0 100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px}'+
+'#root .fixrow{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}#root .fixrow span{flex:1 1 0;min-width:0}#root .fixrow input{box-sizing:border-box;flex:0 0 64px;width:64px;max-width:64px;min-height:34px;padding:2px 8px;font-size:14px;margin:0;text-align:center}#root .fixrow small{color:var(--muted);font-size:11px;flex:0 0 auto;width:28px}'+
+'#root .fixact{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#root .fixact .btn{min-height:34px;font-size:13px;padding:0 12px}';
+document.head.appendChild(st)})();
 
 render();
 
