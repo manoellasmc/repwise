@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:34 UTC"</script>
+<script>window.APPV="28/11 17:36 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3366,6 +3366,11 @@ viewPerfil=function(){
   return c<0?r+progCard():r.slice(0,c)+progCard()+r.slice(c);
 };
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.f==='progsel'){S.prog[t.dataset.k]=+t.value;saveProg();render()}});
+/* recordes pessoais: removidos do app (card da Evolução, selo e contagem no resumo) */
+var _vsum46=viewSummary;
+viewSummary=function(){return _vsum46().replace(/<span class="pr">Recorde de carga<\/span>/g,'').replace(/<div class="sub"><b>\d+<\/b> recordes? de carga neste treino\.<\/div>/,'')};
+var _ve46=viewEvo;
+viewEvo=function(){return _ve46().replace('gráficos de carga, volume por músculo, recordes e sugestões','gráficos de carga, volume por músculo e sugestões')};
 
 render();
 
