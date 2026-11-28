@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 15:52 UTC"</script>
+<script>window.APPV="28/11 15:57 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3101,17 +3101,14 @@ function dItems(d,slot){
 function dBody(d){
   var o=dayOut(d),e=dayEaten(d),h='<div class="dbody">';
   if(!o)h+='<div class="dgs">Registre peso e TMB em Saúde → Corpo e metas para calcular o gasto.</div>';
-  else h+='<div class="dgs">Gasto estimado <b>'+dFmt(o.total)+'</b> kcal · dia a dia '+dFmt(o.base)+(o.tr.length?o.tr.map(function(t){return ' + '+esc(t.n)+' '+dFmt(t.k)}).join(''):' · sem treino registrado')+'</div>';
+  else if(o.tr.length)h+='<div class="dgs">Gasto inclui treino: '+o.tr.map(function(t){return esc(t.n)+' ≈ '+dFmt(t.k)+' kcal'}).join(' · ')+'</div>';
   DSLOT.forEach(function(sl){
     var open=S.dadd&&S.dadd.d===d&&S.dadd.s===sl[0],a=(S.diary[d]||[]).filter(function(it){return it.slot===sl[0]}),t=0;
     a.forEach(function(it){t+=dNum(it.kcal)*(it.q||1)});
     h+='<div class="dmh"><b>'+sl[1]+'</b>'+(a.length?'<span class="mk">'+dFmt(t)+' kcal</span>':'')+(open?'<button class="dplus" data-act="dcancel" aria-label="Fechar">×</button>':'<button class="dplus" data-act="dadd" data-d="'+d+'" data-s="'+sl[0]+'" aria-label="Adicionar em '+sl[1].toLowerCase()+'">+</button>')+'</div>'+dItems(d,sl[0]);
     if(open)h+=dAddPanel(d,sl[0]);
   });
-  h+='<div class="dtot"><span><b>Comeu</b><small>'+Math.round(e.prot)+' g de proteína</small></span><b>'+dFmt(e.kcal)+' kcal</b></div>';
-  var r=daySaldo(d);
-  if(r){var def=+S.fat.def||350;h+='<div class="dnote">'+(r.s>=def?'Déficit de ≈ '+dFmt(r.s)+' kcal, dentro da meta ('+def+').':r.s>0?'Déficit de ≈ '+dFmt(r.s)+' kcal, abaixo da meta de '+def+'.':'≈ '+dFmt(-r.s)+' kcal acima do gasto estimado.')+' Estimativas, margem de 15 a 25%.</div>'}
-  else if(!e.n)h+='<div class="dnote">Sem refeições registradas: o saldo do dia não é calculado.</div>';
+  if(!e.n)h+='<div class="dnote">Sem refeições registradas: o saldo do dia não é calculado.</div>';
   return h+'</div>';
 }
 var _vd39=viewDiario;
@@ -3121,6 +3118,21 @@ fatClick=function(a,b){
   if(a==='dedit'){S.dedit=S.dedit===b.dataset.id?null:b.dataset.id;render();return true}
   return _fc39(a,b);
 };
+
+function dProt(v,n){return n?Math.round(v)+' g':'—'}
+dDayRow=function(x){
+  var open=!!S.dopen[x.d];
+  var h='<button class="drow dday'+(open?' open':'')+'" data-act="dopen" data-d="'+x.d+'" aria-expanded="'+open+'"><span class="dd"><span class="ch">'+(open?'▾':'▸')+'</span>'+dLab(x.d)+(x.d===todayIso?' <small style="color:var(--accent)">hoje</small>':'')+'</span><span>'+(x.o?dFmt(x.o.total):'—')+'</span><span>'+(x.e.n?dFmt(x.e.kcal):'—')+'</span><span>'+dProt(x.e.prot,x.e.n)+'</span><span>'+dSaldoTxt(x.r)+'</span></button>';
+  if(open)h+=dBody(x.d);
+  return h;
+};
+dGrpRow=function(k,label,sub,days,cls){
+  var g=dAgg(days),open=dGrpOpen(k);
+  return '<button class="drow dgrp '+cls+(open?' open':'')+'" data-act="dgrp" data-k="'+k+'" aria-expanded="'+open+'"><span class="dd"><span class="ch">'+(open?'▾':'▸')+'</span>'+label+'<br><small class="sub" style="font-weight:400">'+(sub||'')+(g.n?g.n+' dia'+(g.n===1?'':'s')+' c/ registro':'sem registro')+'</small></span><span>'+(g.n?dFmt(g.out):'—')+'</span><span>'+(g.n?dFmt(g.eat):'—')+'</span><span>'+(g.n?Math.round(g.prot)+' g':'—')+'</span><span>'+(g.n?dSignTxt(g.s):'—')+'</span></button>';
+};
+var _vd39b=viewDiario;
+viewDiario=function(){return _vd39b().replace('<span>Comeu</span><span>Saldo</span>','<span>Comeu</span><span>Prot.</span><span>Saldo</span>')};
+(function(){var st=document.createElement('style');st.textContent='#root .dtab .dh,#root .dtab .drow{grid-template-columns:1.45fr .85fr .85fr .7fr .8fr;gap:4px}#root .dtab .drow{padding-left:8px;padding-right:8px;font-size:12.5px}';document.head.appendChild(st)})();
 
 render();
 
