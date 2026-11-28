@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 18:06 UTC"</script>
+<script>window.APPV="28/11 18:09 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1713,7 +1713,7 @@ function bdChart(k){
   return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Gráfico de '+esc(BDN[k][1])+'"><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'"/>'+
     pts.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>'}).join('')+
     '<text x="'+P+'" y="12" font-size="11" fill="var(--muted)">'+bdFmt(mx,k)+'</text><text x="'+P+'" y="'+(H-12)+'" font-size="11" fill="var(--muted)">'+bdFmt(mn,k)+'</text>'+
-    '<text x="'+P+'" y="'+(H-1)+'" font-size="10" fill="var(--muted)">'+fd(s[0].d)+'</text><text x="'+(W-P)+'" y="'+(H-1)+'" font-size="10" text-anchor="end" fill="var(--muted)">'+fd(s[s.length-1].d)+'</text></svg>';
+    '<text x="'+P+'" y="'+(H-1)+'" font-size="11" fill="var(--muted)">'+fd(s[0].d)+'</text><text x="'+(W-P)+'" y="'+(H-1)+'" font-size="11" text-anchor="end" fill="var(--muted)">'+fd(s[s.length-1].d)+'</text></svg>';
 }
 function bodyCard(){
   var h='<div class="card"><div class="pad cmp"><div class="kicker">Composição corporal</div>',B=S.body,bd=S.bd;
@@ -1722,7 +1722,7 @@ function bodyCard(){
   else{
     var have=BDF.filter(function(f){return bdSeries(f[0]).length});
     h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px">'+(function(){var k=have.filter(function(f){return ['peso','gord','musc','tmb'].indexOf(f[0])>=0});return k.length?k:have.slice(0,4)})().map(function(f){var s=bdSeries(f[0]),l=s[s.length-1],pv=s.length>1?s[s.length-2]:null,dl=pv?l.v-pv.v:null;
-      return '<div style="border:1px solid var(--line);border-radius:12px;padding:8px 10px"><div style="font-size:11px;color:var(--muted)">'+esc(f[1])+'</div><div style="font-size:18px;font-weight:700">'+bdFmt(l.v,f[0])+'</div><div style="font-size:11px;color:var(--muted)">'+(dl==null?l.d.slice(8)+'/'+l.d.slice(5,7):(dl>0?'+':'')+(Math.round(dl*10)/10).toString().replace('.',',')+' desde a anterior')+'</div></div>'}).join('')+'</div>';
+      return '<div style="border:1px solid var(--line);border-radius:12px;padding:8px 10px"><div style="font-size:12px;color:var(--muted)">'+esc(f[1])+'</div><div style="font-size:20px;font-weight:700">'+bdFmt(l.v,f[0])+'</div><div style="font-size:12px;color:var(--muted)">'+(dl==null?l.d.slice(8)+'/'+l.d.slice(5,7):(dl>0?'+':'')+(Math.round(dl*10)/10).toString().replace('.',',')+' desde a anterior')+'</div></div>'}).join('')+'</div>';
     h+='<label class="field">MEDIDA NO GRÁFICO<select data-f="bdmetsel" aria-label="Medida no gráfico">'+have.map(function(f){return '<option value="'+f[0]+'"'+(bd.metric===f[0]?' selected':'')+'>'+esc(f[1])+'</option>'}).join('')+'</select></label>';
     if(BDN[bd.metric]&&bdSeries(bd.metric).length)h+=bdChart(bd.metric);
   }
@@ -3496,6 +3496,28 @@ function alert_fix(){var n=document.querySelector('#root .fixbox .fixerr');if(!n
 '#root .fixbox{flex:1 0 100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px}'+
 '#root .fixrow{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}#root .fixrow span{flex:1 1 0;min-width:0}#root .fixrow input{box-sizing:border-box;flex:0 0 64px;width:64px;max-width:64px;min-height:34px;padding:2px 8px;font-size:14px;margin:0;text-align:center}#root .fixrow small{color:var(--muted);font-size:11px;flex:0 0 auto;width:28px}'+
 '#root .fixact{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#root .fixact .btn{min-height:34px;font-size:13px;padding:0 12px}';
+document.head.appendChild(st)})();
+/* ---- add49: escala tipográfica única em todas as abas e sub-abas ----
+   12 legenda/rótulo · 13 texto secundário · 14 controles (botões, chips) · 15 texto principal · 17 títulos pequenos · 20 títulos de card e números de balão · 28 número de destaque
+   (campos de formulário ficam em 16 para o iOS não dar zoom ao tocar) */
+(function(){var st=document.createElement('style');st.textContent=
+':root{--fs-xs:12px;--fs-sm:13px;--fs-ctl:14px;--fs-body:15px;--fs-lg:17px;--fs-xl:20px;--fs-hero:28px}'+
+/* 12: legendas, rótulos em caixa-alta, metadados */
+'#root .kicker,#root .kicker.hint,#root .trcol .card.hero .kicker,#root .cdc .kicker,#root .sec,#root .field,#root .foot,#root .hi,#root .dl,#root .days .dl,#root .bkh,#root .bkt,#root .dh,#root .shead,#root .tbl th,#root .cal .cs small,#root .dgrp small,#root .mg,#root .pr,#root .sdtag,#root .how .src,#root .stat span,#root .stc span,#root .st3 span,#root small,#root .cdc .cdm small,#root .fixrow small,#root .st3 b .delta,#root .acct small,#root .bl,#nav button{font-size:var(--fs-xs)}'+
+/* 13: texto secundário e linhas de tabela */
+'#root .sub,#root .wk,#root .drow,#root .dtab .drow,#root .chip,#root .subt button,#root .seg button,#root .btn.sm,#root .mc{font-size:var(--fs-sm)}'+
+/* 14: controles e linhas de lista */
+'#root .btn,#root .msb,#root .mso,#root .srow,#root .rec,#root .cal .dd,#root .dgrp.dmes,#root .dbody .dmh b,#root .how .ins li,#root .sdc .sdt,#root .trcol .card.hero .btn,#root .cdc .btn{font-size:var(--fs-ctl)}'+
+'#root .btn.sm,#root .subt button{font-size:var(--fs-sm)}'+
+'#root .top .kicker,#root button.kicker.hint .hi,#root .kicker .hi,#root .hi{font-size:var(--fs-xs)}'+
+/* 15: texto principal */
+'#root .nm,#root .acct b{font-size:var(--fs-body)}'+
+/* 17: título pequeno */
+'#root .cal .cm b{font-size:var(--fs-lg)}'+
+/* 20: títulos de card e números de balão */
+'#root .card h2,#root .card h3.big,#root .ttl h2.big,#root .trcol .card.hero h2,#root .days .dn,#root .set .sn,#root .st3 b,#root .stc b,#root .cybig{font-size:var(--fs-xl)}'+
+/* 28: número de destaque */
+'#root .wk b,#root .stat b{font-size:var(--fs-hero)}#root .st3 b,#root .stc b{font-size:var(--fs-xl)}#root .cybig{font-size:var(--fs-hero)}#root .cybig span{font-size:var(--fs-ctl)}';
 document.head.appendChild(st)})();
 
 render();
