@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 16:53 UTC"</script>
+<script>window.APPV="28/11 16:59 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3290,7 +3290,7 @@ function subTabs(items,cur){
   return '<div class="subt" role="tablist">'+items.map(function(x){return '<button role="tab" data-act="view" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
 }
 var FICH_T=[['fichas','Minhas fichas'],['lib','Biblioteca']];
-var _vf44=viewFichas;viewFichas=function(){var r=_vf44();return S.ficha||S.form?r:subTabs(FICH_T,'fichas')+r};
+var _vf44=viewFichas;viewFichas=function(){var r=_vf44();return S.ficha||S.form||(S.mk&&S.mk.open)?r:subTabs(FICH_T,'fichas')+r};
 var _vl44=viewLib;viewLib=function(){var r=_vl44();return (S.lib&&S.lib.open)?r:subTabs(FICH_T,'lib')+r};
 var _r44=render;
 render=function(){
@@ -3303,6 +3303,20 @@ render=function(){
 };
 ['lib'].forEach(function(v){var b=document.querySelector('#nav button[data-v="'+v+'"]');if(b&&b.parentNode)b.parentNode.removeChild(b)});
 (function(){var st=document.createElement('style');st.textContent='#nav .in{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr}';document.head.appendChild(st)})();
+/* ---- add45: Equilíbrio da semana e Montar treino por músculo: legenda atrás do título; grupos em dropdown de múltipla escolha ---- */
+var _bc45=balCard;
+balCard=function(){
+  var h=_bc45();
+  return h.replace(/<div class="kicker">Equilíbrio da semana<\/div>\s*<div class="sub"[^>]*>([\s\S]*?)<\/div>/,function(m,t){return hintTitle('equil','Equilíbrio da semana',t)});
+};
+var _vm45=viewMk;
+viewMk=function(){
+  var h=_vm45();
+  h=h.replace(/<div class="kicker">Montar treino por músculo<\/div><div class="sub">([\s\S]*?)<\/div>/,function(m,t){return hintTitle('montar','Montar treino por músculo',t)});
+  h=h.replace(/<div class="chips">((?:<button class="chip" data-act="mkg"[^>]*>[^<]*<\/button>)+)<\/div>/,function(m,c){return msBox('mk','GRUPOS MUSCULARES','mkg',c,'Escolha os grupos','')});
+  return h;
+};
+(function(){var st=document.createElement('style');st.textContent='#root .subt{gap:6px;margin:0 0 8px}#root .subt button{min-height:34px;padding:0 10px;font-size:13px;border-radius:10px}';document.head.appendChild(st)})();
 
 render();
 
