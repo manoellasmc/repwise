@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 16:59 UTC"</script>
+<script>window.APPV="28/11 17:02 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3316,7 +3316,11 @@ viewMk=function(){
   h=h.replace(/<div class="chips">((?:<button class="chip" data-act="mkg"[^>]*>[^<]*<\/button>)+)<\/div>/,function(m,c){return msBox('mk','GRUPOS MUSCULARES','mkg',c,'Escolha os grupos','')});
   return h;
 };
-(function(){var st=document.createElement('style');st.textContent='#root .subt{gap:6px;margin:0 0 8px}#root .subt button{min-height:34px;padding:0 10px;font-size:13px;border-radius:10px}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent=
+'#root .subt{display:flex;gap:18px;margin:0 0 10px;padding:0;border-bottom:1px solid var(--line)}'+
+'#root .subt button{flex:0 0 auto;min-height:30px;padding:2px 2px 6px;margin-bottom:-1px;font-size:12px;font-weight:600;letter-spacing:.02em;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted)}'+
+'#root .subt button[aria-pressed=true]{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}';
+document.head.appendChild(st)})();
 
 render();
 
