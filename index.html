@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 18:20 UTC"</script>
+<script>window.APPV="28/11 18:30 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3526,6 +3526,56 @@ viewHist=function(){return _vh49().replace(/(<button class="dd[^"]*" data-act="h
 document.head.appendChild(st)})();
 /* card do ciclo: Dia (28) · "de 28" (13) · fase (15) · textos (13) · rótulos (12) */
 (function(){var st=document.createElement('style');st.textContent='#root .cybig{font-size:var(--fs-xl);font-weight:700;color:var(--ink)}#root .cybig em{font-style:normal;color:var(--accent)}#root .cyph{font-size:var(--fs-body);font-weight:700}#root .cyex span{font-size:var(--fs-sm)}#root .cyex b{font-size:var(--fs-xs)}';
+document.head.appendChild(st)})();
+/* ---- add50: Perfil organizado em grupos (Treino · Saúde · Aplicativo), cada item recolhível com resumo na linha ---- */
+var HINTS={};
+var _ht50=hintTitle;
+hintTitle=function(k,t,x){HINTS[k]=x;return _ht50(k,t,x)};
+var _vp50=viewPerfil;
+viewPerfil=function(){
+  var r=_vp50(),i0=r.indexOf('<div class="card"');
+  if(i0<0)return r;
+  var head=r.slice(0,i0),rest=r.slice(i0),footM=rest.match(/<div class="foot" id="foot">[\s\S]*?<\/div>\s*$/),foot=footM?footM[0]:'';
+  if(footM)rest=rest.slice(0,rest.length-foot.length);
+  var cards=rest.split(/(?=<div class="card")/).filter(function(x){return x.indexOf('<div class="card"')===0}),by={};
+  cards.forEach(function(c){
+    var m=c.match(/data-act="hint" data-k="([a-z]+)"/);
+    if(m)by[m[1]]=c;else if(c.indexOf('>Tema</div>')>0)by.tema=c;
+  });
+  function inner(c){
+    var b=c.replace(/^<div class="card"><div class="pad[^"]*">/,'').replace(/<\/div><\/div>\s*$/,'');
+    return b;
+  }
+  function body(key,c){
+    var b=inner(c).replace(/<button class="kicker hint"[^>]*>[\s\S]*?<\/button>(<div class="sub hintbox"[^>]*>[\s\S]*?<\/div>)?/,'');
+    var leg=HINTS[key]?'<div class="sub" style="margin:0 0 8px">'+HINTS[key]+'</div>':'';
+    return leg+b;
+  }
+  function sumMs(c,k){var m=c.match(new RegExp('data-k="'+k+'"[^>]*><span>([^<]*)</span>'));return m?m[1]:''}
+  var P=S.prog||{},ci=null;try{ci=cyInfo(todayIso)}catch(e){}
+  var tmap={auto:'Automático',light:'Claro',dark:'Escuro'};
+  var out=head;
+  if(by.perfil)out+=by.perfil;
+  function group(title,items){
+    var h='<div class="sec" style="margin:14px 2px 4px">'+title+'</div><div class="card pfgrp"><div class="pad">';
+    items.forEach(function(x){if(x)h+=x});
+    return h+'</div></div>';
+  }
+  out+=group('Treino',[
+    by.equip&&accBox('pf-equip','Equipamentos da academia',esc(sumMs(by.equip,'eq')),body('equip',by.equip)),
+    by.care&&accBox('pf-care','Atenção especial',esc(sumMs(by.care,'care')),body('care',by.care)),
+    by.prog&&accBox('pf-prog','Progressão de carga','Meta de '+(P.top||15)+' reps em '+(P.sess||2)+(+(P.sess||2)===1?' sessão':' sessões'),body('prog',by.prog))
+  ]);
+  out+=group('Saúde',[
+    by.ciclo&&accBox('pf-ciclo','Ciclo menstrual',S.cy&&S.cy.on?('Ligado'+(ci?' · dia '+ci.day+' de '+ci.len:'')):'Desligado',body('ciclo',by.ciclo))
+  ]);
+  out+=group('Aplicativo',[
+    by.tema&&accBox('pf-tema','Tema',tmap[S.theme||'auto']||'Automático','<div class="cmp">'+inner(by.tema).replace('<div class="kicker">Tema</div>','')+'</div>'),
+    by.dados&&accBox('pf-dados','Seus dados','Backup e restauração',body('dados',by.dados))
+  ]);
+  return out+foot;
+};
+(function(){var st=document.createElement('style');st.textContent='#root .pfgrp .pad{padding-top:0;padding-bottom:0}#root .pfgrp .acc:first-child{border-top:0}#root .pfgrp .accb{padding:2px 0 14px}';
 document.head.appendChild(st)})();
 
 render();
