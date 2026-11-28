@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 16:19 UTC"</script>
+<script>window.APPV="28/11 16:24 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2470,8 +2470,7 @@ viewActive=function(){
   }catch(e){return h}
 };
 function cyCard(){
-  var c=S.cy,h='<div class="card"><div class="pad cmp"><div class="kicker">Ciclo menstrual</div>';
-  h+='<div class="sub">Opcional e só neste aparelho. Serve para você lembrar de baixar a carga quando precisar. O app não decide nada sozinho.</div>';
+  var c=S.cy,h='<div class="card"><div class="pad cmp">'+hintTitle('ciclo','Ciclo menstrual','Opcional e só neste aparelho. Serve para você lembrar de baixar a carga quando precisar. O app não decide nada sozinho.');
   h+='<button class="btn block'+(c.on?' pri':'')+'" data-act="cyon" aria-pressed="'+(!!c.on)+'">'+(c.on?'Acompanhar ciclo: ligado':'Ligar acompanhamento do ciclo')+'</button>';
   if(c.on){
     h+='<label class="field">PRIMEIRO DIA DA ÚLTIMA MENSTRUAÇÃO<input type="date" data-cy="start" value="'+esc(c.start)+'" max="'+todayIso+'"></label>';
@@ -3140,7 +3139,7 @@ function hintTitle(key,title,text){
   var o=!!S.hint[key];
   return '<button class="kicker hint" data-act="hint" data-k="'+key+'" aria-expanded="'+o+'">'+esc(title)+' <span class="hi" aria-hidden="true">ⓘ</span></button>'+(o?'<div class="sub hintbox" role="note">'+text+'</div>':'');
 }
-(function(){var st=document.createElement('style');st.textContent='#root button.kicker.hint{display:block;background:transparent;border:0;padding:0;margin:0 0 4px;text-align:left;font:inherit;cursor:pointer;color:var(--accent);min-height:0}#root .kicker.hint .hi{opacity:.7;font-size:.95em}#root .hintbox{margin:0 0 8px}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='#root button.kicker.hint{display:block;background:transparent;border:0;padding:0;margin:0 0 4px;text-align:left;font-family:inherit;line-height:inherit;cursor:pointer;color:var(--accent);min-height:0;width:auto}#root .kicker.hint .hi{opacity:.7;font-size:.95em}#root .hintbox{margin:0 0 8px}';document.head.appendChild(st)})();
 var _vl40=viewLib;
 viewLib=function(){
   var h=_vl40();
