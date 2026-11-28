@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:27 UTC"</script>
+<script>window.APPV="28/11 17:34 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2286,7 +2286,7 @@ fatClick=function(a,b){
 /* ---- add25: progressão em escada (10 → 12 → 15 reps; 2 treinos em 15 → sobe a carga) ---- */
 var _sg25=suggest;
 suggest=function(name,tr,nw,exceptSid){
-  var base=_sg25(name,tr,nw,exceptSid),hs=[];
+  var base=_sg25(name,tr,nw,exceptSid),hs=[],TOP=+(S.prog&&S.prog.top)||15,SES=+(S.prog&&S.prog.sess)||2;
   sesIds().forEach(function(id){
     if(hs.length>=3||id===exceptSid)return;var en=S.ses[id].entries||{};
     for(var k in en){if(en[k].n===name){var ds=doneSets(en[k]);if(ds.length){hs.push({date:S.ses[id].date,sets:working(ds),nw:en[k].nw||0});break}}}
@@ -2298,13 +2298,13 @@ suggest=function(name,tr,nw,exceptSid){
   var reached=function(h,r){return h.sets.length>=need&&minR(h)>=r};
   var sameKg=function(h){return maxKg(h.sets)===kgL};
   if(L.sets.length<need)return {t:'keep',kg:kgL,text:'Na última vez ('+dt+') você fez '+L.sets.length+' de '+need+' séries a '+nf(kgL)+' kg. Complete as '+need+' séries com a mesma carga antes de pensar em subir.'};
-  if(reached(L,15)){
-    var n=0;for(var i=0;i<hs.length;i++){if(sameKg(hs[i])&&reached(hs[i],15))n++;else break}
-    if(n>=2){var inc=incFor(name,kgL);
-      return {t:'up',kg:kgL+inc,inc:inc,text:'Você fez 15 reps ou mais em todas as séries a '+nf(kgL)+' kg em '+n+' treinos seguidos. Hora de subir para '+nf(kgL+inc)+' kg (+'+nf(inc)+') e voltar para 10 reps. Ajuste ao que existe na sua academia.'};}
-    return {t:'keep',kg:kgL,tgt:15,text:'Na última vez ('+dt+') você fez 15 reps em todas as séries a '+nf(kgL)+' kg. Repita mais 1 treino com 15 reps; depois disso, suba a carga.'};
+  if(reached(L,TOP)){
+    var n=0;for(var i=0;i<hs.length;i++){if(sameKg(hs[i])&&reached(hs[i],TOP))n++;else break}
+    if(n>=SES){var inc=incFor(name,kgL);
+      return {t:'up',kg:kgL+inc,inc:inc,text:'Você fez '+TOP+' reps ou mais em todas as séries a '+nf(kgL)+' kg em '+n+(n===1?' treino':' treinos seguidos')+'. Hora de subir para '+nf(kgL+inc)+' kg (+'+nf(inc)+') e voltar para 10 reps. Ajuste ao que existe na sua academia.'};}
+    return {t:'keep',kg:kgL,tgt:TOP,text:'Na última vez ('+dt+') você fez '+TOP+' reps em todas as séries a '+nf(kgL)+' kg. Repita mais '+(SES-n)+(SES-n===1?' treino':' treinos')+' com '+TOP+' reps; depois disso, suba a carga.'};
   }
-  if(reached(L,12))return {t:'keep',kg:kgL,tgt:15,text:'Na última vez ('+dt+') você fez 12 reps ou mais em todas as séries a '+nf(kgL)+' kg. Mantenha a carga e busque 15 reps em todas as séries.'};
+  if(reached(L,12))return {t:'keep',kg:kgL,tgt:TOP,text:'Na última vez ('+dt+') você fez 12 reps ou mais em todas as séries a '+nf(kgL)+' kg. Mantenha a carga e busque '+TOP+' reps em todas as séries.'};
   if(reached(L,10))return {t:'keep',kg:kgL,tgt:12,text:'Na última vez ('+dt+') você fez 10 reps ou mais em todas as séries a '+nf(kgL)+' kg. Mantenha a carga e busque 12 reps em todas as séries.'};
   var low=L.sets.reduce(function(a,q){return Math.min(a,q.reps)},999);
   if(hs.length>1&&sameKg(hs[1])&&!reached(hs[1],10))
@@ -3325,10 +3325,7 @@ document.head.appendChild(st)})();
 (function(){var st=document.createElement('style');st.textContent='#root .acts{gap:6px}#root .acts>.btn[data-act=newficha],#root .acts>.btn[data-act=mkopen]{min-height:34px;height:34px;padding:0 12px;font-size:13px;border-radius:10px}';document.head.appendChild(st)})();
 (function(){var st=document.createElement('style');st.textContent='#root [data-act=balopen]{min-height:34px;height:34px;padding:0 12px;font-size:13px;border-radius:10px}';document.head.appendChild(st)})();
 var _ve45=viewEvo;
-viewEvo=function(){return _ve45().replace(/<div class="disc">(Sugestões baseadas[\s\S]*?)<\/div>/,function(m,t){return '<div style="margin-top:8px">'+hintTitle('recdisc','Sobre estas sugestões',t)+'</div>'})};
-/* recordes pessoais: lista removida da Evolução. O aviso "Recorde de carga" continua no resumo do treino */
-var _cc45=colCard;
-colCard=function(key,title,inner,meta){return key==='prs'?'':_cc45(key,title,inner,meta)};
+viewEvo=function(){return _ve45().replace(/<div class="disc">Sugestões baseadas[\s\S]*?<\/div>/,'').replace('<div class="sub">Séries de trabalho (sem aquecimento). Variação em relação à semana passada.</div>','')};
 /* Histórico: "Lançar treino antigo" fica depois do calendário */
 var _vh45=viewHist;
 viewHist=function(){
@@ -3341,6 +3338,34 @@ var _vh45b=viewHist;
 viewHist=function(){return _vh45b().replace(/<div class="sub" style="text-align:center;margin:4px 0 12px">Toque em um dia para ver o treino realizado\.<\/div>/,'')};
 var _vs45=viewSaude;
 viewSaude=function(){return _vs45().replace('<div class="kicker" style="margin:2px 4px 8px">Saúde</div>','')};
+/* ---- add46: Perfil > Progressão de carga (como o app sugere aumentar a carga; continua só sugestão) ---- */
+S.prog=Object.assign({iso:1,bar:2.5,top:15,sess:2},lsGet('pw2-prog')||{});
+function saveProg(){lsSet('pw2-prog',S.prog)}
+var _inc46=incFor;
+incFor=function(name,kg){
+  var n=norm(name),iso=/halter|martelo|concentrado|lateral|frontal/.test(n);
+  if(iso)return +S.prog.iso||1;
+  var b=+S.prog.bar||2.5;return kg<10?Math.min(1,b):b;
+};
+function progOpts(vals,cur,fmtf){return vals.map(function(v){return '<option value="'+v+'"'+(+cur===v?' selected':'')+'>'+fmtf(v)+'</option>'}).join('')}
+function kgTxt(v){return String(v).replace('.',',')+' kg'}
+function progCard(){
+  var P=S.prog;
+  return '<div class="card"><div class="pad cmp">'+hintTitle('prog','Progressão de carga','Define quando e quanto o app sugere aumentar a carga. É só sugestão: o app nunca muda a carga sozinho.')+
+   '<label class="field">AUMENTO EM HALTERES E ISOLADORES<select data-f="progsel" data-k="iso">'+progOpts([0.5,1,2],P.iso,kgTxt)+'</select></label>'+
+   '<label class="field">AUMENTO EM BARRAS E MÁQUINAS<select data-f="progsel" data-k="bar">'+progOpts([1,2.5,5],P.bar,kgTxt)+'</select></label>'+
+   '<label class="field">REPETIÇÕES-META PARA SUBIR A CARGA<select data-f="progsel" data-k="top">'+progOpts([12,15],P.top,function(v){return v+' reps em todas as séries'})+'</select></label>'+
+   '<label class="field">SESSÕES SEGUIDAS NA META ANTES DE SUGERIR<select data-f="progsel" data-k="sess">'+progOpts([1,2,3],P.sess,function(v){return v+(v===1?' sessão':' sessões')})+'</select></label>'+
+   '</div></div>';
+}
+var _vp46=viewPerfil;
+viewPerfil=function(){
+  var r=_vp46(),k=r.indexOf('Ciclo menstrual');
+  if(k<0)return r+progCard();
+  var c=r.lastIndexOf('<div class="card"',k);
+  return c<0?r+progCard():r.slice(0,c)+progCard()+r.slice(c);
+};
+document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.f==='progsel'){S.prog[t.dataset.k]=+t.value;saveProg();render()}});
 
 render();
 
