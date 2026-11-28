@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 18:12 UTC"</script>
+<script>window.APPV="28/11 18:14 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3283,7 +3283,7 @@ viewSaude=function(){var r=_vs43();if(S.sau!=='corpo')return r;var k=r.indexOf('
 '#root .cybig{font-size:28px;font-weight:800;color:var(--accent)}#root .cybig span{font-size:14px;font-weight:600;opacity:.7}'+
 '#root .cyph{font-weight:700}'+
 '#root .cyex{display:flex;flex-direction:column;gap:10px;margin-top:10px}'+
-'#root .cyex div{display:flex;flex-direction:column;gap:2px}#root .cyex b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}#root .cyex span{font-size:14px;line-height:1.4}';
+'#root .cyex div{display:flex;flex-direction:column;gap:2px}#root .cyex b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}#root .cyex span{font-size:13px;line-height:1.45;color:var(--ink)}';
 document.head.appendChild(st)})();
 /* ---- add44: Biblioteca vira sub-aba de Fichas (Histórico continua aba própria); barra proporcional ao número de itens ---- */
 function subTabs(items,cur){
@@ -3523,6 +3523,9 @@ document.head.appendChild(st)})();
 var _vh49=viewHist;
 viewHist=function(){return _vh49().replace(/(<button class="dd[^"]*" data-act="hday" data-v="\d{4}-\d\d-(\d\d)"[^>]*>)✓(<\/button>)/g,function(m,a,d,c){return a+(+d)+c})};
 (function(){var st=document.createElement('style');st.textContent='#root .cal .dd,#root .cal .dd.ok{font-size:14px;font-weight:600}#root .cal .dd.ok{background:var(--accent-soft)}#root .cal .dd.ok.sel{background:var(--accent)}';
+document.head.appendChild(st)})();
+/* card do ciclo: Dia (28) · "de 28" (13) · fase (15) · textos (13) · rótulos (12) */
+(function(){var st=document.createElement('style');st.textContent='#root .cybig span{font-size:var(--fs-sm)}#root .cyph{font-size:var(--fs-body);font-weight:700}#root .cyex span{font-size:var(--fs-sm)}#root .cyex b{font-size:var(--fs-xs)}';
 document.head.appendChild(st)})();
 
 render();
