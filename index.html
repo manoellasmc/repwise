@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:16 UTC"</script>
+<script>window.APPV="28/11 17:21 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3329,6 +3329,14 @@ viewEvo=function(){return _ve45().replace(/<div class="disc">(Sugestões baseada
 /* recordes pessoais: lista removida da Evolução. O aviso "Recorde de carga" continua no resumo do treino */
 var _cc45=colCard;
 colCard=function(key,title,inner,meta){return key==='prs'?'':_cc45(key,title,inner,meta)};
+/* Histórico: "Lançar treino antigo" fica depois do calendário */
+var _vh45=viewHist;
+viewHist=function(){
+  var r=_vh45(),b=pastBox();
+  if(!b||r.indexOf(b)<0)return r;
+  r=r.replace(b,'');var box='<div style="margin:0 0 12px">'+b+'</div>',k=r.indexOf('<div class="card"><div class="pad"><div class="kicker">Treinos por semana');
+  return k<0?r+box:r.slice(0,k)+box+r.slice(k);
+};
 
 render();
 
