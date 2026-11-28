@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 18:14 UTC"</script>
+<script>window.APPV="28/11 18:20 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3267,7 +3267,7 @@ function cyStatus(){
     return h+'<div class="sub">Acompanhamento do ciclo desligado ou sem data.</div><button class="btn block" data-act="view" data-v="perfil">Configurar no Perfil</button></div></div>';
   }
   var x=cyExpect(ci),left=ci.len-ci.day+1;
-  h+='<div class="cyhead"><div class="cybig">Dia '+ci.day+'<span> de '+ci.len+'</span></div><div class="cyph">'+esc(x.t)+'</div></div>';
+  h+='<div class="cyhead"><div class="cybig">Dia <em>'+ci.day+'</em> de '+ci.len+'</div><div class="cyph">'+esc(x.t)+'</div></div>';
   h+='<div class="sub">Próxima menstruação prevista em cerca de '+left+(left===1?' dia':' dias')+'.</div>';
   h+='<div class="cyex"><div><b>Força</b><span>'+esc(x.f)+'</span></div><div><b>Energia</b><span>'+esc(x.e)+'</span></div><div><b>Disposição</b><span>'+esc(x.d)+'</span></div></div>';
   if(ci.late)h+='<div class="note">Já passou um ciclo inteiro desde a data registrada. Atualize no Perfil quando a próxima menstruação vier.</div>';
@@ -3517,7 +3517,7 @@ document.head.appendChild(st)})();
 /* 20: títulos de card e números de balão */
 '#root .card h2,#root .card h3.big,#root .ttl h2.big,#root .trcol .card.hero h2,#root .days .dn,#root .set .sn,#root .st3 b,#root .stc b,#root .cybig{font-size:var(--fs-xl)}'+
 /* 28: número de destaque */
-'#root .wk b,#root .stat b{font-size:var(--fs-hero)}#root .st3 b,#root .stc b{font-size:var(--fs-xl)}#root .cybig{font-size:var(--fs-hero)}#root .cybig span{font-size:var(--fs-ctl)}';
+'#root .wk b,#root .stat b{font-size:var(--fs-hero)}#root .st3 b,#root .stc b{font-size:var(--fs-xl)}';
 document.head.appendChild(st)})();
 /* Histórico: dias com treino mostram o número do dia (igual aos demais), só com destaque de cor e borda */
 var _vh49=viewHist;
@@ -3525,7 +3525,7 @@ viewHist=function(){return _vh49().replace(/(<button class="dd[^"]*" data-act="h
 (function(){var st=document.createElement('style');st.textContent='#root .cal .dd,#root .cal .dd.ok{font-size:14px;font-weight:600}#root .cal .dd.ok{background:var(--accent-soft)}#root .cal .dd.ok.sel{background:var(--accent)}';
 document.head.appendChild(st)})();
 /* card do ciclo: Dia (28) · "de 28" (13) · fase (15) · textos (13) · rótulos (12) */
-(function(){var st=document.createElement('style');st.textContent='#root .cybig span{font-size:var(--fs-sm)}#root .cyph{font-size:var(--fs-body);font-weight:700}#root .cyex span{font-size:var(--fs-sm)}#root .cyex b{font-size:var(--fs-xs)}';
+(function(){var st=document.createElement('style');st.textContent='#root .cybig{font-size:var(--fs-xl);font-weight:700;color:var(--ink)}#root .cybig em{font-style:normal;color:var(--accent)}#root .cyph{font-size:var(--fs-body);font-weight:700}#root .cyex span{font-size:var(--fs-sm)}#root .cyex b{font-size:var(--fs-xs)}';
 document.head.appendChild(st)})();
 
 render();
