@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 15:44 UTC"</script>
+<script>window.APPV="28/11 15:52 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3079,6 +3079,48 @@ fatClick=function(a,b){
 (function(){var st=document.createElement('style');st.textContent='#root .top>div:first-child{flex:1 1 auto;min-width:0}#root .top .kicker{white-space:nowrap;font-size:11px;letter-spacing:.05em}#root .top .wk{flex:0 0 auto;max-width:34%}';document.head.appendChild(st)})();
 (function(){var st=document.createElement('style');st.textContent='#root .mlist{display:flex;flex-direction:column;margin-top:8px}#root .mlist .mrow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 4px;border:0;border-radius:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}#root .mlist .mrow:first-child{border-top:0}#root .mlist .mrow b{font-weight:600}#root .mlist .mrow .sp{display:none}#root .mlist .mrow .mc{color:var(--muted);font-size:13px}#root .mlist .mrow.dash{border-style:solid;opacity:.7}#root .mlist .mrow[aria-pressed=true]{background:var(--accent);color:#fff;border-radius:10px;padding:0 10px}#root .mlist .mrow[aria-pressed=true] .mc{color:#fff}';document.head.appendChild(st)})();
 document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.dataset)return;var f=t.dataset.f;if(f==='fmgsel'){S.lib.mg=t.value;S.lib.n=30;render()}else if(f==='feqsel'){S.lib.eq=t.value;S.lib.n=30;render()}});
+/* ---- add39: Diário calórico mais limpo (dia aberto) ---- */
+S.dedit=null;
+(function(){var st=document.createElement('style');st.textContent=
+'#root .dbody .dgs{font-size:13px;color:var(--muted);line-height:1.45;padding:2px 0 8px}#root .dbody .dgs b{color:var(--ink);font-size:15px}'+
+'#root .dbody .dmh{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}#root .dbody .dmh:first-of-type{border-top:0;margin-top:2px}'+
+'#root .dbody .dmh b{flex:1;font-size:14px}#root .dbody .dmh .mk{font-size:13px;color:var(--muted)}'+
+'#root .dbody .dplus{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--accent);font-size:20px;line-height:1;padding:0;cursor:pointer}'+
+'#root .dbody .dir{display:flex;justify-content:space-between;gap:12px;align-items:baseline;width:100%;min-height:40px;padding:6px 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}#root .dbody .dir span:first-child{min-width:0}#root .dbody .dir .k{flex:0 0 auto;color:var(--muted);font-size:13px}'+
+'#root .dbody .dctl{display:flex;align-items:center;gap:8px;padding:2px 0 8px;font-size:12px;color:var(--muted)}#root .dbody .dctl .qb{display:flex;align-items:center;gap:6px}#root .dbody .dctl .qb button,#root .dbody .dctl .x{width:36px;height:36px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0;font-size:16px;cursor:pointer}'+
+'#root .dbody .dtot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}#root .dbody .dtot small{display:block;color:var(--muted);font-size:12px}#root .dbody .dnote{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}';
+document.head.appendChild(st)})();
+function dItems(d,slot){
+  var h='',a=(S.diary[d]||[]).filter(function(it){return it.slot===slot});
+  a.forEach(function(it){var q=it.q||1,ed=S.dedit===it.id,id=esc(it.id);
+    h+='<button class="dir" data-act="dedit" data-id="'+id+'" aria-expanded="'+ed+'"><span>'+esc(it.name)+(q>1?' <b>× '+q+'</b>':'')+'</span><span class="k">'+dFmt(dNum(it.kcal)*q)+'</span></button>';
+    if(ed)h+='<div class="dctl"><span class="qb"><button data-act="dq" data-d="'+d+'" data-id="'+id+'" data-v="-1" aria-label="Menos uma unidade">−</button><b>'+q+'</b><button data-act="dq" data-d="'+d+'" data-id="'+id+'" data-v="1" aria-label="Mais uma unidade">+</button></span><span style="flex:1">'+dFmt(dNum(it.kcal))+' kcal · '+Math.round(dNum(it.prot))+' g prot. cada</span><button class="x" data-act="ddel" data-d="'+d+'" data-id="'+id+'" aria-label="Remover">×</button></div>';
+  });
+  return h;
+}
+function dBody(d){
+  var o=dayOut(d),e=dayEaten(d),h='<div class="dbody">';
+  if(!o)h+='<div class="dgs">Registre peso e TMB em Saúde → Corpo e metas para calcular o gasto.</div>';
+  else h+='<div class="dgs">Gasto estimado <b>'+dFmt(o.total)+'</b> kcal · dia a dia '+dFmt(o.base)+(o.tr.length?o.tr.map(function(t){return ' + '+esc(t.n)+' '+dFmt(t.k)}).join(''):' · sem treino registrado')+'</div>';
+  DSLOT.forEach(function(sl){
+    var open=S.dadd&&S.dadd.d===d&&S.dadd.s===sl[0],a=(S.diary[d]||[]).filter(function(it){return it.slot===sl[0]}),t=0;
+    a.forEach(function(it){t+=dNum(it.kcal)*(it.q||1)});
+    h+='<div class="dmh"><b>'+sl[1]+'</b>'+(a.length?'<span class="mk">'+dFmt(t)+' kcal</span>':'')+(open?'<button class="dplus" data-act="dcancel" aria-label="Fechar">×</button>':'<button class="dplus" data-act="dadd" data-d="'+d+'" data-s="'+sl[0]+'" aria-label="Adicionar em '+sl[1].toLowerCase()+'">+</button>')+'</div>'+dItems(d,sl[0]);
+    if(open)h+=dAddPanel(d,sl[0]);
+  });
+  h+='<div class="dtot"><span><b>Comeu</b><small>'+Math.round(e.prot)+' g de proteína</small></span><b>'+dFmt(e.kcal)+' kcal</b></div>';
+  var r=daySaldo(d);
+  if(r){var def=+S.fat.def||350;h+='<div class="dnote">'+(r.s>=def?'Déficit de ≈ '+dFmt(r.s)+' kcal, dentro da meta ('+def+').':r.s>0?'Déficit de ≈ '+dFmt(r.s)+' kcal, abaixo da meta de '+def+'.':'≈ '+dFmt(-r.s)+' kcal acima do gasto estimado.')+' Estimativas, margem de 15 a 25%.</div>'}
+  else if(!e.n)h+='<div class="dnote">Sem refeições registradas: o saldo do dia não é calculado.</div>';
+  return h+'</div>';
+}
+var _vd39=viewDiario;
+viewDiario=function(){return _vd39().replace(/<div class="sub">Gasto = TMB[\s\S]*?minimizados\.<\/div>/,'<div class="sub">Saldo = comeu − gasto: <b style="color:var(--good)">−</b> é déficit, <b style="color:var(--bad)">+</b> é a mais. Toque num dia para abrir e registrar.</div>')};
+var _fc39=fatClick;
+fatClick=function(a,b){
+  if(a==='dedit'){S.dedit=S.dedit===b.dataset.id?null:b.dataset.id;render();return true}
+  return _fc39(a,b);
+};
 
 render();
 
