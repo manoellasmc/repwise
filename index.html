@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:36 UTC"</script>
+<script>window.APPV="28/11 17:39 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3371,6 +3371,8 @@ var _vsum46=viewSummary;
 viewSummary=function(){return _vsum46().replace(/<span class="pr">Recorde de carga<\/span>/g,'').replace(/<div class="sub"><b>\d+<\/b> recordes? de carga neste treino\.<\/div>/,'')};
 var _ve46=viewEvo;
 viewEvo=function(){return _ve46().replace('gráficos de carga, volume por músculo, recordes e sugestões','gráficos de carga, volume por músculo e sugestões')};
+var _cc46=colCard;
+colCard=function(key,title,inner,meta){return key==='prs'?'':_cc46(key,title,inner,meta)};
 
 render();
 
