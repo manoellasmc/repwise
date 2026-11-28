@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 15:41 UTC"</script>
+<script>window.APPV="28/11 15:42 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2667,7 +2667,7 @@ var DPRE=[
   {n:'Baguete com espeto de carne, vinagrete e maionese caseira',k:700,p:38,s:'jantar'},
   {n:'Pão de leite (cará) + ovo frito sem óleo + 50 g de frango desfiado',k:310,p:27,s:'cafe'},
   {n:'½ Massa com Grana Padano + carne com redução de vinho (restaurante)',k:575,p:30,s:'alm'},
-  {n:'Panelinha de cookie com Nutella e sorvete, ≈ 40% (restaurante)',k:415,p:6,s:'jantar'}
+  {n:'Panelinha de cookie com sorvete, ≈ 40% (restaurante)',k:500,p:7,s:'jantar'}
 ];
 /* dia 26/11/2026: refeições que você contou, já preenchidas uma única vez (estimativas; edite à vontade) */
 (function(){
@@ -2711,6 +2711,11 @@ var DPRE=[
   if(a.some(function(x){return x.slot==='jantar'}))return;
   a.push({id:'seedf1',slot:'jantar',name:'½ Massa com Grana Padano + carne com redução de vinho (restaurante)',kcal:575,prot:30,q:1});
   a.push({id:'seedf2',slot:'jantar',name:DPRE[11].n,kcal:415,prot:6,q:1});saveDiary();
+})();
+/* ajuste 28/11: pela foto, a panelinha tem cerca de 2 bolas de sorvete; 40% ≈ 500 kcal (só corrige se você não editou o valor) */
+(function(){
+  if(lsGet('pw2-diary-seed7'))return;lsSet('pw2-diary-seed7',1);
+  (S.diary['2026-11-27']||[]).forEach(function(x){if(x.id==='seedf2'&&+x.kcal===415){x.kcal=500;x.prot=7;x.name=DPRE[11].n;saveDiary()}});
 })();
 function dNum(v){var n=+String(v==null?'':v).replace(',','.');return isFinite(n)?n:0}
 function dFmt(n){return Math.round(n).toLocaleString('pt-BR')}
