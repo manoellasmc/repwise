@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 15:57 UTC"</script>
+<script>window.APPV="28/11 16:13 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1723,7 +1723,7 @@ function bodyCard(){
     var have=BDF.filter(function(f){return bdSeries(f[0]).length});
     h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px">'+have.slice(0,6).map(function(f){var s=bdSeries(f[0]),l=s[s.length-1],pv=s.length>1?s[s.length-2]:null,dl=pv?l.v-pv.v:null;
       return '<div style="border:1px solid var(--line);border-radius:12px;padding:8px 10px"><div style="font-size:11px;color:var(--muted)">'+esc(f[1])+'</div><div style="font-size:18px;font-weight:700">'+bdFmt(l.v,f[0])+'</div><div style="font-size:11px;color:var(--muted)">'+(dl==null?l.d.slice(8)+'/'+l.d.slice(5,7):(dl>0?'+':'')+(Math.round(dl*10)/10).toString().replace('.',',')+' desde a anterior')+'</div></div>'}).join('')+'</div>';
-    h+='<div class="chips">'+have.map(function(f){return '<button class="chip" data-act="bdmet" data-v="'+f[0]+'" aria-pressed="'+(bd.metric===f[0])+'">'+esc(f[1])+'</button>'}).join('')+'</div>';
+    h+='<label class="field">MEDIDA NO GRÁFICO<select data-f="bdmetsel" aria-label="Medida no gráfico">'+have.map(function(f){return '<option value="'+f[0]+'"'+(bd.metric===f[0]?' selected':'')+'>'+esc(f[1])+'</option>'}).join('')+'</select></label>';
     if(BDN[bd.metric]&&bdSeries(bd.metric).length)h+=bdChart(bd.metric);
   }
   h+='<div class="hrow"><button class="btn pri" data-act="bdform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>'+(bd.form?'Fechar':'Nova medição')+'</span></button><button class="btn" style="flex:1" data-act="bdimp"><span>'+(bd.imp?'Fechar':'Importar')+'</span></button><button class="btn ic" data-act="bdphoto" aria-label="Ler foto da balança" title="Ler foto da balança"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div><input type="file" id="bd-file" accept="image/*" hidden>'+(bd.busy?'<div class="note" id="bd-busy" style="margin:0">'+esc(bd.busy)+'</div>':'');
@@ -3133,6 +3133,7 @@ dGrpRow=function(k,label,sub,days,cls){
 var _vd39b=viewDiario;
 viewDiario=function(){return _vd39b().replace('<span>Comeu</span><span>Saldo</span>','<span>Comeu</span><span>Prot.</span><span>Saldo</span>')};
 (function(){var st=document.createElement('style');st.textContent='#root .dtab .dh,#root .dtab .drow{grid-template-columns:1.45fr .85fr .85fr .7fr .8fr;gap:4px}#root .dtab .drow{padding-left:8px;padding-right:8px;font-size:12.5px}';document.head.appendChild(st)})();
+document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.f==='bdmetsel'){bd.metric=t.value;render()}});
 
 render();
 
