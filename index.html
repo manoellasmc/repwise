@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 16:13 UTC"</script>
+<script>window.APPV="28/11 16:19 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2948,7 +2948,7 @@ document.head.appendChild(st)})();
 function dvEnd(h,i){var re=/<div\b|<\/div>/g,d=0,m;re.lastIndex=i;while((m=re.exec(h))){if(m[0]==='</div>'){d--;if(d===0)return re.lastIndex}else d++}return -1}
 function dvTake(h,marker){var i=h.indexOf(marker);if(i<0)return null;var e=dvEnd(h,i);if(e<0)return null;return {i:i,e:e,html:h.slice(i,e)}}
 function cardioMini(){
-  return '<div class="card cdc"><div class="pad"><div class="kicker">Cardio do dia</div><div class="sub">Escolha o tipo e o tempo ao iniciar.</div><button class="btn pri" data-act="cdopen">Iniciar</button></div></div>';
+  return '<div class="card cdc"><div class="pad">'+hintTitle('cardio','Cardio do dia','Escolha o tipo de cardio e o tempo ao tocar em Iniciar.')+'<button class="btn pri" data-act="cdopen">Iniciar</button></div></div>';
 }
 function cdSheet(){
   var kg=kgNow(),m=S.cardio.min,k=S.cardio.k||'bike',c=CARDIO.filter(function(q){return q.k===k})[0]||CARDIO[0],q=kg?c.kcal(m,kg):0;
@@ -3134,6 +3134,34 @@ var _vd39b=viewDiario;
 viewDiario=function(){return _vd39b().replace('<span>Comeu</span><span>Saldo</span>','<span>Comeu</span><span>Prot.</span><span>Saldo</span>')};
 (function(){var st=document.createElement('style');st.textContent='#root .dtab .dh,#root .dtab .drow{grid-template-columns:1.45fr .85fr .85fr .7fr .8fr;gap:4px}#root .dtab .drow{padding-left:8px;padding-right:8px;font-size:12.5px}';document.head.appendChild(st)})();
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.f==='bdmetsel'){bd.metric=t.value;render()}});
+/* ---- add40: legendas atrás do título (toque no título para ver) ---- */
+S.hint=S.hint||{};
+function hintTitle(key,title,text){
+  var o=!!S.hint[key];
+  return '<button class="kicker hint" data-act="hint" data-k="'+key+'" aria-expanded="'+o+'">'+esc(title)+' <span class="hi" aria-hidden="true">ⓘ</span></button>'+(o?'<div class="sub hintbox" role="note">'+text+'</div>':'');
+}
+(function(){var st=document.createElement('style');st.textContent='#root button.kicker.hint{display:block;background:transparent;border:0;padding:0;margin:0 0 4px;text-align:left;font:inherit;cursor:pointer;color:var(--accent);min-height:0}#root .kicker.hint .hi{opacity:.7;font-size:.95em}#root .hintbox{margin:0 0 8px}';document.head.appendChild(st)})();
+var _vl40=viewLib;
+viewLib=function(){
+  var h=_vl40();
+  return h.replace(/<div class="kicker">Mapa muscular<\/div>/,hintTitle('lib','Mapa muscular','Toque num músculo da lista para filtrar os exercícios. Esquema simplificado, não representa a anatomia em detalhe. Rosa claro: músculos que suas fichas já trabalham. Cinza: sem exercício nas suas fichas.')).replace(/<div class="sub">Rosa claro: músculos que suas fichas já trabalham\. Cinza: sem exercício nas suas fichas\.<\/div>/,'');
+};
+var _vh40=viewHoje;
+viewHoje=function(){
+  var h=_vh40();
+  h=h.replace(/<div class="kicker">Músculos do treino<\/div>/,hintTitle('hojemap','Músculos do treino','Toque num músculo para ver quais exercícios o ativam.'));
+  h=h.replace('<div class="sub" style="text-align:center">Toque num músculo para ver quais exercícios o ativam.</div>','');
+  return h;
+};
+var _vd40=viewDiario;
+viewDiario=function(){
+  return _vd40().replace(/<div class="kicker">Diário calórico<\/div><div class="sub">Saldo = comeu[\s\S]*?registrar\.<\/div>/,hintTitle('diario','Diário calórico','Gasto = TMB × 1,2 + treinos do dia. Saldo = o que você comeu − o gasto: <b style="color:var(--good)">− é déficit</b> e <b style="color:var(--bad)">+ é a mais</b>. Toque num dia para abrir e registrar as refeições. Semanas e meses mostram o total só dos dias com refeição registrada, e podem ser minimizados.'));
+};
+var _fc40=fatClick;
+fatClick=function(a,b){
+  if(a==='hint'){S.hint[b.dataset.k]=!S.hint[b.dataset.k];render();return true}
+  return _fc40(a,b);
+};
 
 render();
 
