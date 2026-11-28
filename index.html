@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 18:09 UTC"</script>
+<script>window.APPV="28/11 18:12 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3518,6 +3518,11 @@ document.head.appendChild(st)})();
 '#root .card h2,#root .card h3.big,#root .ttl h2.big,#root .trcol .card.hero h2,#root .days .dn,#root .set .sn,#root .st3 b,#root .stc b,#root .cybig{font-size:var(--fs-xl)}'+
 /* 28: número de destaque */
 '#root .wk b,#root .stat b{font-size:var(--fs-hero)}#root .st3 b,#root .stc b{font-size:var(--fs-xl)}#root .cybig{font-size:var(--fs-hero)}#root .cybig span{font-size:var(--fs-ctl)}';
+document.head.appendChild(st)})();
+/* Histórico: dias com treino mostram o número do dia (igual aos demais), só com destaque de cor e borda */
+var _vh49=viewHist;
+viewHist=function(){return _vh49().replace(/(<button class="dd[^"]*" data-act="hday" data-v="\d{4}-\d\d-(\d\d)"[^>]*>)✓(<\/button>)/g,function(m,a,d,c){return a+(+d)+c})};
+(function(){var st=document.createElement('style');st.textContent='#root .cal .dd,#root .cal .dd.ok{font-size:14px;font-weight:600}#root .cal .dd.ok{background:var(--accent-soft)}#root .cal .dd.ok.sel{background:var(--accent)}';
 document.head.appendChild(st)})();
 
 render();
