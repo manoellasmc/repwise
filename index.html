@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:39 UTC"</script>
+<script>window.APPV="28/11 17:43 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3373,6 +3373,25 @@ var _ve46=viewEvo;
 viewEvo=function(){return _ve46().replace('gráficos de carga, volume por músculo, recordes e sugestões','gráficos de carga, volume por músculo e sugestões')};
 var _cc46=colCard;
 colCard=function(key,title,inner,meta){return key==='prs'?'':_cc46(key,title,inner,meta)};
+/* Evolução: resumo do período em uma linha, deltas só quando há período anterior; seletores compactos */
+var _ve46b=viewEvo;
+viewEvo=function(){
+  var h=_ve46b(),a=h.search(/<div class="card"><div class="pad"><div class="kicker">(?:Últimos \d+ dias|Todo o período)/);
+  if(a<0)return h;
+  var b=h.indexOf('(carga × reps)</span></div></div></div></div>',a);if(b<0)return h;b+='(carga × reps)</span></div></div></div></div>'.length;
+  var c=h.slice(a,b);
+  c=c.replace(/(<b>[\d.,]+(?: kg)?)<span class="delta up"> \+([\d.,]+)<\/span>/g,function(m,x,d){return x.replace(/<b>|[ kg]/g,'')===d?x:m});
+  c=c.replace('séries de trabalho</span></div></div><div class="stat" style="grid-template-columns:1fr"><div>','séries de trabalho</span></div><div>');
+  c=c.replace('<div class="stat">','<div class="stat st3">');
+  if(c.indexOf('class="delta')<0)c=c.replace(/ · vs\. \d+ dias antes/,'');
+  return h.slice(0,a)+c+h.slice(b);
+};
+(function(){var st=document.createElement('style');st.textContent=
+'#root .st3{grid-template-columns:.7fr 1fr 1.5fr;gap:8px}#root .st3 div{padding:8px 10px;min-width:0}#root .st3 b{font-size:19px;white-space:nowrap}#root .st3 b .delta{font-size:11px}#root .st3 span{font-size:11px;line-height:1.25;display:block;margin-top:3px}'+
+'#root .seg[aria-label="Período"],#root .seg[aria-label="Métrica"]{display:flex;gap:18px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0 0 10px}'+
+'#root .seg[aria-label="Período"] button,#root .seg[aria-label="Métrica"] button{flex:0 0 auto;min-height:30px;padding:2px 2px 6px;margin-bottom:-1px;font-size:12px;letter-spacing:.02em;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted)}'+
+'#root .seg[aria-label="Período"] button[aria-pressed=true],#root .seg[aria-label="Métrica"] button[aria-pressed=true]{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}';
+document.head.appendChild(st)})();
 
 render();
 
