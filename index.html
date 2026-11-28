@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 16:40 UTC"</script>
+<script>window.APPV="28/11 16:49 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3285,6 +3285,25 @@ viewSaude=function(){var r=_vs43();if(S.sau!=='corpo')return r;var k=r.indexOf('
 '#root .cyex{display:flex;flex-direction:column;gap:10px;margin-top:10px}'+
 '#root .cyex div{display:flex;flex-direction:column;gap:2px}#root .cyex b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}#root .cyex span{font-size:14px;line-height:1.4}';
 document.head.appendChild(st)})();
+/* ---- add44: barra inferior com 5 itens. Biblioteca vira sub-aba de Fichas; Histórico vira sub-aba de Evolução ---- */
+function subTabs(items,cur){
+  return '<div class="subt" role="tablist">'+items.map(function(x){return '<button role="tab" data-act="view" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+}
+var FICH_T=[['fichas','Minhas fichas'],['lib','Biblioteca']],EVO_T=[['evo','Evolução'],['hist','Histórico']];
+var _vf44=viewFichas;viewFichas=function(){var r=_vf44();return S.ficha||S.form?r:subTabs(FICH_T,'fichas')+r};
+var _vl44=viewLib;viewLib=function(){var r=_vl44();return (S.lib&&S.lib.open)?r:subTabs(FICH_T,'lib')+r};
+var _ve44=viewEvo;viewEvo=function(){return subTabs(EVO_T,'evo')+_ve44()};
+var _vh44=viewHist;viewHist=function(){return subTabs(EVO_T,'hist')+_vh44()};
+var _r44=render;
+render=function(){
+  _r44();
+  var map={lib:'fichas',hist:'evo'};
+  document.querySelectorAll('#nav button').forEach(function(b){
+    if(map[S.view]&&b.dataset.v===map[S.view])b.setAttribute('aria-current','page');
+    else if(map[S.view]&&b.dataset.v===S.view)b.removeAttribute('aria-current');
+  });
+};
+['lib','hist'].forEach(function(v){var b=document.querySelector('#nav button[data-v="'+v+'"]');if(b&&b.parentNode)b.parentNode.removeChild(b)});
 
 render();
 
