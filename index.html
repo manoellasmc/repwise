@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:12 UTC"</script>
+<script>window.APPV="28/11 17:16 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3326,6 +3326,9 @@ document.head.appendChild(st)})();
 (function(){var st=document.createElement('style');st.textContent='#root [data-act=balopen]{min-height:34px;height:34px;padding:0 12px;font-size:13px;border-radius:10px}';document.head.appendChild(st)})();
 var _ve45=viewEvo;
 viewEvo=function(){return _ve45().replace(/<div class="disc">(Sugestões baseadas[\s\S]*?)<\/div>/,function(m,t){return '<div style="margin-top:8px">'+hintTitle('recdisc','Sobre estas sugestões',t)+'</div>'})};
+/* recordes pessoais: lista removida da Evolução. O aviso "Recorde de carga" continua no resumo do treino */
+var _cc45=colCard;
+colCard=function(key,title,inner,meta){return key==='prs'?'':_cc45(key,title,inner,meta)};
 
 render();
 
