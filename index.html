@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="28/11 17:51 UTC"</script>
+<script>window.APPV="28/11 17:53 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3440,6 +3440,12 @@ document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.dataset&
 '#root .sidenote{font-size:12px;margin:0 0 8px}';
 document.head.appendChild(st)})();
 (function(){var st=document.createElement('style');st.textContent='#root .grow{padding:1px 0;grid-template-columns:118px 1fr auto;gap:8px}';document.head.appendChild(st)})();
+/* Diário calórico: balões de resumo no mesmo tamanho dos do Evolução */
+var _vd47=viewDiario;
+viewDiario=function(){return _vd47().split('<div class="stat"').join('<div class="stat stc"')};
+(function(){var st=document.createElement('style');st.textContent=
+'#root .stc{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}#root .stc div{padding:8px 10px;min-width:0}#root .stc b{font-size:19px;white-space:nowrap}#root .stc span{font-size:11px;line-height:1.25;display:block;margin-top:3px}';
+document.head.appendChild(st)})();
 
 render();
 
