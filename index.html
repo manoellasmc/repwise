@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="29/11 18:14 UTC"</script>
+<script>window.APPV="29/11 18:19 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2721,6 +2721,16 @@ var DPRE=[
 (function(){
   if(lsGet('pw2-diary-seed8'))return;lsSet('pw2-diary-seed8',1);
   (S.diary['2026-11-27']||[]).forEach(function(x){if(x.id==='seedf2'&&(+x.kcal===415||+x.kcal===500)){x.kcal=550;x.prot=8;x.name=DPRE[11].n;saveDiary()}});
+})();
+/* dia 28/11/2026: jantar = mesversário da Bella (estimativas largas, ±30%) */
+(function(){
+  if(lsGet('pw2-diary-seed9'))return;lsSet('pw2-diary-seed9',1);
+  var a=S.diary['2026-11-28']=S.diary['2026-11-28']||[];
+  if(a.some(function(x){return x.slot==='jantar'}))return;
+  a.push({id:'seedg1',slot:'jantar',name:'½ pão de hot dog + ½ salsicha + batata palha',kcal:190,prot:5,q:1});
+  a.push({id:'seedg2',slot:'jantar',name:'Brigadeiro de leite Ninho (1 un.)',kcal:75,prot:1,q:4});
+  a.push({id:'seedg3',slot:'jantar',name:'Bolo de massa branca com mousse de morango e chantilly (1 fatia)',kcal:300,prot:4,q:2});
+  saveDiary();
 })();
 function dNum(v){var n=+String(v==null?'':v).replace(',','.');return isFinite(n)?n:0}
 function dFmt(n){return Math.round(n).toLocaleString('pt-BR')}
