@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="01/12 16:28 UTC"</script>
+<script>window.APPV="01/12 21:04 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3693,6 +3693,44 @@ document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.datase
   (e.blocks||[]).forEach(function(b){if(String(b.kg)==='50'){b.kg='25';ch=true}});
   if(ch)saveSes('2026-11-17_s1_ter');
 })();
+/* ---- add53: Diário → caminhadas/atividades fora do treino (km). Gasto ≈ 0,5 kcal por kg por km caminhado (estimativa líquida, independe da velocidade) ---- */
+S.dact=lsGet('pw2-dact')||{};S.dwk=null;
+function saveDact(){lsSet('pw2-dact',S.dact)}
+function dwKcal(km){var kg=kgNow();return kg?Math.round(0.5*kg*km):0}
+(function(){if(lsGet('pw2-dact-seed1'))return;lsSet('pw2-dact-seed1',1);
+  /* 01/12/2026: caminhada na praia, 3,4 km (informado) */
+  if(!(S.dact['2026-12-01']||[]).length){S.dact['2026-12-01']=[{id:'seedw1',n:'Caminhada na praia',km:3.4}];saveDact()}
+  /* 01/12/2026: cappuccino gelado Três Corações zero lactose, zero açúcar — 122 kcal pelo rótulo */
+  var a=S.diary['2026-12-01']=S.diary['2026-12-01']||[];
+  if(!a.some(function(x){return /cappuccino/i.test(x.name)})){a.push({id:'seedcap1',slot:'lanche',name:'Cappuccino gelado Três Corações zero lactose, zero açúcar (rótulo)',kcal:122,prot:0,q:1});saveDiary()}
+})();
+var _do53=dayOut;
+dayOut=function(d){
+  var o=_do53(d);if(!o)return o;
+  (S.dact[d]||[]).forEach(function(a){var k=dwKcal(+a.km||0);if(k>0){o.tr.push({n:a.n+' '+String(a.km).replace('.',',')+' km',k:k});o.tk+=k;o.total+=k}});
+  return o;
+};
+(function(){var st=document.createElement('style');st.textContent='#root .dbody .dwk{display:flex;gap:8px;align-items:flex-end;margin-top:8px}#root .dbody .dwk label{flex:1}#root .dbody .dwk .btn{min-height:44px}';document.head.appendChild(st)})();
+var _db53=dBody;
+dBody=function(d){
+  var h=_db53(d),x='';
+  (S.dact[d]||[]).forEach(function(a){x+='<button class="xlink" data-act="dwdel" data-d="'+d+'" data-id="'+esc(a.id)+'">× Remover '+esc(a.n)+' '+String(a.km).replace('.',',')+' km</button>'});
+  if(S.dwk&&S.dwk.d===d){
+    var km=dNum(S.dwk.km);
+    x+='<div class="dwk"><label class="field">CAMINHADA (KM)<input data-dwk inputmode="decimal" value="'+esc(String(S.dwk.km||''))+'" placeholder="ex.: 3,4"></label><button class="btn pri" data-act="dwadd" data-d="'+d+'">Adicionar</button><button class="btn" data-act="dwx">Voltar</button></div>'+(km>0?'<div class="dnote">≈ '+dFmt(dwKcal(km))+' kcal (0,5 kcal por kg por km)</div>':'');
+  }else x+='<button class="xlink" data-act="dwopen" data-d="'+d+'">＋ Caminhada (km)</button>';
+  var i=h.lastIndexOf('</div>');return i<0?h+x:h.slice(0,i)+'<div style="margin-top:8px;display:grid;gap:4px">'+x+'</div>'+h.slice(i);
+};
+var _fc53=fatClick;
+fatClick=function(a,b){
+  var ds=b&&b.dataset||{};
+  if(a==='dwopen'){S.dwk={d:ds.d,km:''};render();return true}
+  if(a==='dwx'){S.dwk=null;render();return true}
+  if(a==='dwadd'){var el=document.querySelector('[data-dwk]'),km=dNum(el?el.value:S.dwk&&S.dwk.km);if(km>0){(S.dact[ds.d]=S.dact[ds.d]||[]).push({id:'w'+Date.now(),n:'Caminhada',km:Math.round(km*100)/100});saveDact()}S.dwk=null;render();return true}
+  if(a==='dwdel'){S.dact[ds.d]=(S.dact[ds.d]||[]).filter(function(x){return x.id!==ds.id});saveDact();render();return true}
+  return _fc53(a,b);
+};
+document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-dwk')&&S.dwk){S.dwk.km=t.value;render()}});
 
 render();
 
