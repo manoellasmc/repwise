@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="01/12 21:04 UTC"</script>
+<script>window.APPV="01/12 22:27 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3702,7 +3702,11 @@ function dwKcal(km){var kg=kgNow();return kg?Math.round(0.5*kg*km):0}
   if(!(S.dact['2026-12-01']||[]).length){S.dact['2026-12-01']=[{id:'seedw1',n:'Caminhada na praia',km:3.4}];saveDact()}
   /* 01/12/2026: cappuccino gelado Três Corações zero lactose, zero açúcar — 122 kcal pelo rótulo */
   var a=S.diary['2026-12-01']=S.diary['2026-12-01']||[];
-  if(!a.some(function(x){return /cappuccino/i.test(x.name)})){a.push({id:'seedcap1',slot:'lanche',name:'Cappuccino gelado Três Corações zero lactose, zero açúcar (rótulo)',kcal:122,prot:0,q:1});saveDiary()}
+  if(!a.some(function(x){return /cappuccino/i.test(x.name)})){a.push({id:'seedcap1',slot:'lanche',name:'Cappuccino gelado Três Corações zero lactose, zero açúcar (rótulo)',kcal:122,prot:8,q:1});saveDiary()}
+})();
+/* proteína do cappuccino: eu tinha deixado 0 por engano; 8,3 g (porção 260 ml, 122 kcal, FatSecret) — corrige uma vez */
+(function(){if(lsGet('pw2-cap-prot1'))return;lsSet('pw2-cap-prot1',1);
+  (S.diary['2026-12-01']||[]).forEach(function(x){if(x.id==='seedcap1'&&!+x.prot){x.prot=8;}});saveDiary();
 })();
 var _do53=dayOut;
 dayOut=function(d){
