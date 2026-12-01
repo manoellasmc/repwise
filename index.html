@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="01/12 16:24 UTC"</script>
+<script>window.APPV="01/12 16:28 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1996,10 +1996,11 @@ var _va19=viewActive;
 viewActive=function(){
   var h=_va19();if(!S.active)return h;var ses=S.ses[S.active.sid],f=ses&&sesFicha(ses),x=f&&f.ex[S.active.i];
   if(!x||x.chk||exMg(x)==='aerobio'||!pairShow(x))return h;
+  if(typeof S.side==='object'&&S.side[x.name]&&S.side[x.name].on)return h;/* "Carga por lado" já faz o mesmo (×2): não mostrar os dois juntos */
   var on=pairOf(x.name),en=(ses.entries&&ses.entries[x.id])||{},kg=0;
   try{blocksOf(x,en,lastOf(x.name,S.active.sid)).forEach(function(q){if(!kg&&!q.warm)kg=num(q.kg)})}catch(e){}
   var row='<div class="hrow" style="align-items:center;margin:10px 0 2px"><button class="chip" data-act="pairtog" aria-pressed="'+on+'" style="min-height:40px">'+(on?'✓ ':'')+'2 halteres (par)</button><span class="sub" style="flex:1;margin:0">'+(on?'Digite o peso de <b>um</b> halter'+(kg?': '+nf(kg)+' × 2 = <b>'+nf(kg*2)+' kg</b> no total':'. O app soma os dois.'):'Digite o peso total que você move. Toque se usa um halter em cada mão.')+'</span></div>';
-  var i=h.indexOf('<div class="blk');if(i<0)return h;h=h.slice(0,i)+row+h.slice(i);
+  var i=h.indexOf('<div class="bkh"');if(i<0)i=h.indexOf('<div class="blk');if(i<0)return h;h=h.slice(0,i)+row+h.slice(i);
   if(on){h=h.split('<label>Carga (kg)<input').join('<label>kg por halter<input');h=h.split('<span class="hc">Carga</span>').join('<span class="hc">Kg/halter</span>')}
   return h;
 };
