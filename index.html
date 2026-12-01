@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="01/12 16:13 UTC"</script>
+<script>window.APPV="01/12 16:24 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3682,7 +3682,8 @@ document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.datase
 /* terça: Agachamento Smith trocado oficialmente por Agachamento hack; peso digitado por lado (anilha de cada lado).
    Informado: o 50 kg de 17/11 era o total (25 por lado). Roda uma vez. */
 (function(){
-  if(!S.side['Agachamento hack']){S.side['Agachamento hack']={on:true,since:'2026-11-17'};lsSet('pw2-side',S.side)}
+  /* você lança o peso de UM lado; o app soma. Vale desde 17/11 (o 50 total de 17/11 virou 25 por lado). Se já existia uma marcação com data posterior, ela é antecipada */
+  (function(){var c=S.side['Agachamento hack'];if(!c||!c.on||!c.since||c.since>'2026-11-17'){S.side['Agachamento hack']={on:true,since:'2026-11-17'};lsSet('pw2-side',S.side)}})();
   if(lsGet('pw2-hack-mig1'))return;lsSet('pw2-hack-mig1',1);
   var s=S.ses['2026-11-17_s1_ter'],e=s&&s.entries&&s.entries['s1_ter-0'];
   if(!e||!/hack/i.test(e.n||''))return;
