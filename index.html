@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="02/12 16:36 UTC"</script>
+<script>window.APPV="02/12 16:40 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3787,6 +3787,19 @@ fatClick=function(a,b){
 (function(){if(lsGet('pw2-cd-mig1'))return;lsSet('pw2-cd-mig1',1);
   Object.keys(S.ses).forEach(function(id){var s=S.ses[id];if(!s||s.date!=='2026-12-02'||s.fichaId!=='cardio')return;
     s.ex.forEach(function(x){var e=(s.entries||{})[x.id];if(e&&+pnum(e.min)===22&&+pnum(e.kmh)===7){e.kmh=6;e.txt='22 min · 6 km/h';saveSes(id)}})});
+})();
+/* 02/12/2026: o que o relógio marcou — esteira 23:20 · 2,12 km (≈ 5,45 km/h) e bike 9:50. Aplica uma vez no treino de cardio de hoje. */
+(function(){if(lsGet('pw2-cd-mig2'))return;lsSet('pw2-cd-mig2',1);
+  var sid=null;Object.keys(S.ses).forEach(function(id){var s=S.ses[id];if(s&&s.date==='2026-12-02'&&s.fichaId==='cardio'&&s.ex.some(function(x){return x.id==='cardio-run'}))sid=id});
+  if(!sid)return;var s=S.ses[sid];
+  var r=s.ex.filter(function(x){return x.id==='cardio-run'})[0];
+  s.entries=s.entries||{};
+  s.entries['cardio-run']=Object.assign({sets:{},n:r.name,g:'aerobio',tr:0,nw:0,cd:true,inc:''},s.entries['cardio-run']||{},{min:'23.3',kmh:'5.45',txt:'23,3 min · 5,45 km/h (relógio: 23:20 · 2,12 km)'});
+  r.sets='23,3 min';r.load='5,45 km/h';
+  if(!s.ex.some(function(x){return x.id==='cardio-bike'})){s.ex.push({id:'cardio-bike',name:'Bike',sets:'9,8 min',load:'esforço moderado',rest:'',mg:'aerobio'})}
+  s.entries['cardio-bike']={sets:{},n:'Bike',g:'aerobio',tr:0,nw:0,cd:true,min:'9.8',kmh:'',inc:'',txt:'9,8 min (relógio: 9:50)'};
+  s.fn='Cardio · '+cdLabelsOf(s).join(' + ');
+  saveSes(sid);
 })();
 
 render();
