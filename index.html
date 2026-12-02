@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="02/12 16:40 UTC"</script>
+<script>window.APPV="02/12 16:41 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1255,7 +1255,7 @@ function viewHoje(){
   if(isToday){
     var pk=pickedFicha();
     if(day.off&&!pk){h+=offDayCard(day)}
-    else if(S.off&&S.off[todayIso]&&!todayDone()){h+=offTodayCard()}
+    else if(S.off&&S.off[todayIso]&&!todayStrDone()){h+=offTodayCard()}
     else{
       var f=pk||getFicha(S.week+'_'+day.k),sid=todayIso+'_'+(f&&f.id),ses=S.ses[sid];
       var n0=f?f.ex.length:0,ic=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'},
@@ -3801,6 +3801,9 @@ fatClick=function(a,b){
   s.fn='Cardio · '+cdLabelsOf(s).join(' + ');
   saveSes(sid);
 })();
+
+/* "Não fui treinar": só treino de musculação feito hoje impede; cardio avulso não (senão não dava para cancelar o treino do dia trocado por cardio) */
+function todayStrDone(){return sessionOn(todayIso).some(function(id){var s=S.ses[id];return !isCardioSes(s)&&sesDone(id)>0})}
 
 render();
 
