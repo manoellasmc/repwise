@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="02/12 16:29 UTC"</script>
+<script>window.APPV="02/12 16:36 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3760,6 +3760,34 @@ fatClick=function(a,b){
   }
   return _fc54(a,b);
 };
+/* ---- add55: card "Cardio do dia" mostra o que já foi feito hoje (tempo, km, kcal) ---- */
+function cdToday(){
+  var kg=kgNow(),r=[];
+  sesIds().forEach(function(id){var s=S.ses[id];if(!s||s.date!==todayIso||!isCardioSes(s)||sesDone(id)<=0)return;
+    var f=sesFicha(s),q=f?fichaKcal(f,kg,s):{kcal:0,min:0},km=0;
+    s.ex.forEach(function(x){var e=(s.entries||{})[x.id];if(!e)return;var m=+pnum(e.min),v=+pnum(e.kmh);if(m>0&&v>0&&/esteira|corrida|caminhada/i.test(x.name))km+=v*m/60});
+    r.push({id:id,fin:!!s.fin,min:Math.round(q.min||0),kcal:q.kcal||0,km:Math.round(km*10)/10,n:s.ex.length,lab:cdLabelsOf(s).join(' + ')});
+  });
+  return r;
+}
+(function(){var st=document.createElement('style');st.textContent='#root .cdc .cddone{display:grid;gap:2px;margin:2px 0 10px;font-size:14px}#root .cdc .cddone b{font-size:15px;color:var(--ink)}#root .cdc .cddone span{color:var(--muted);font-size:13px}#root .cdc .cdtick{color:var(--accent)}';document.head.appendChild(st)})();
+var _cm55=cardioMini;
+cardioMini=function(){
+  var d=cdToday();if(!d.length)return _cm55();
+  var h='<div class="card cdc"><div class="pad">'+hintTitle('cardio','Cardio do dia','Escolha o tipo de cardio e o tempo ao tocar em Iniciar.');
+  d.forEach(function(x){h+='<div class="cddone"><b><span class="cdtick">✓</span> '+esc(x.lab)+'</b><span>'+x.min+' min'+(x.km>0?' · '+String(x.km).replace('.',',')+' km':'')+' · ≈ '+kcRound(x.kcal)+' kcal'+(x.fin?'':' · em andamento')+'</span></div>'+(x.fin?'':'<button class="btn" data-act="cdresume" data-sid="'+esc(x.id)+'" style="margin-bottom:8px">Continuar</button>')});
+  return h+'<button class="btn pri" data-act="cdopen">Iniciar outro</button></div></div>';
+};
+var _fc55=fatClick;
+fatClick=function(a,b){
+  if(a==='cdresume'){S.active={sid:b.dataset.sid,i:0};S.summary=null;render();window.scrollTo(0,0);return true}
+  return _fc55(a,b);
+};
+/* 02/12/2026: esteira 22 min com 2,2 km (informado) = 6 km/h; corrige uma vez se estava 7 km/h (padrão da corrida leve) */
+(function(){if(lsGet('pw2-cd-mig1'))return;lsSet('pw2-cd-mig1',1);
+  Object.keys(S.ses).forEach(function(id){var s=S.ses[id];if(!s||s.date!=='2026-12-02'||s.fichaId!=='cardio')return;
+    s.ex.forEach(function(x){var e=(s.entries||{})[x.id];if(e&&+pnum(e.min)===22&&+pnum(e.kmh)===7){e.kmh=6;e.txt='22 min · 6 km/h';saveSes(id)}})});
+})();
 
 render();
 
