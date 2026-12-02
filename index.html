@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="01/12 22:27 UTC"</script>
+<script>window.APPV="02/12 16:29 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3436,7 +3436,7 @@ function sideCtl(name){
    (on?'<label class="sidedt">a partir de <input type="date" data-f="sidesince" data-n="'+esc(name)+'" value="'+esc(c.since||todayIso)+'" max="'+todayIso+'"></label>':'')+'</div>';
 }
 var _va47=viewActive;
-viewActive=function(){return _va47().replace(/(<h2 class="big">([^<]*)<\/h2>)/,function(m,h,n){var nm=n.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");return h+sideCtl(nm)})};
+viewActive=function(){var _s=S.active&&S.ses[S.active.sid],_f=_s&&sesFicha(_s),_x=_f&&_f.ex[S.active.i];if(_x&&exMg(_x)==='aerobio')return _va47();return _va47().replace(/(<h2 class="big">([^<]*)<\/h2>)/,function(m,h,n){var nm=n.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");return h+sideCtl(nm)})};
 var _ve47=viewEvo;
 viewEvo=function(){
   var h=_ve47();
@@ -3735,6 +3735,31 @@ fatClick=function(a,b){
   return _fc53(a,b);
 };
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-dwk')&&S.dwk){S.dwk.km=t.value;render()}});
+/* ---- add54: cardio do dia com mais de uma atividade (adicionar outro cardio dentro do treino) ---- */
+(function(){var st=document.createElement('style');st.textContent='#root .cdmore{display:grid;gap:6px;margin:4px 0 12px}#root .cdmore .cdl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}#root .cdmore .cdb{display:flex;flex-wrap:wrap;gap:8px}#root .cdmore .cdb .btn{min-height:40px;padding:0 14px;font-size:14px}';document.head.appendChild(st)})();
+function cdLabelsOf(s){return s.ex.map(function(x){var k=String(x.id).replace(/^cardio-/,'').replace(/-\d+$/,'');var c=CARDIO.filter(function(q){return q.k===k})[0];return c?c.label:x.name}).filter(function(v,i,a){return a.indexOf(v)===i})}
+var _va54=viewActive;
+viewActive=function(){
+  var h=_va54(),s=S.active&&S.ses[S.active.sid];
+  if(!s||!isCardioSes(s)||s.fin)return h;
+  var blk='<div class="cdmore"><div class="cdl">Adicionar outro cardio ('+S.cardio.min+' min)</div><div class="cdb">'+CARDIO.map(function(c){return '<button class="btn" data-act="cdadd" data-v="'+c.k+'">＋ '+esc(c.label)+'</button>'}).join('')+'</div></div>';
+  var i=h.indexOf('<div class="acts one">');
+  return i<0?h:h.slice(0,i)+blk+h.slice(i);
+};
+var _fc54=fatClick;
+fatClick=function(a,b){
+  if(a==='cdadd'&&S.active){
+    var s=S.ses[S.active.sid],c=CARDIO.filter(function(q){return q.k===b.dataset.v})[0];
+    if(s&&c&&isCardioSes(s)){
+      var id='cardio-'+c.k,n=1;while(s.ex.some(function(x){return x.id===id})){n++;id='cardio-'+c.k+'-'+n}
+      s.ex.push({id:id,name:c.name,sets:S.cardio.min+' min',load:c.load,rest:'',mg:'aerobio'});
+      s.fn='Cardio · '+cdLabelsOf(s).join(' + ');
+      saveSes(S.active.sid);S.active.i=s.ex.length-1;render();window.scrollTo(0,0);
+    }
+    return true;
+  }
+  return _fc54(a,b);
+};
 
 render();
 
