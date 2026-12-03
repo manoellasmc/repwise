@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 16:11 UTC"</script>
+<script>window.APPV="03/12 16:23 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4000,6 +4000,29 @@ document.addEventListener('click',function(e){
   var n=wuStrip(inp.value);if(n===null)return;
   inp.value=n;b.remove();
 },true);
+
+/* ===== Treino em andamento: − e + nas repetições ===== */
+(function(){var st=document.createElement('style');st.textContent='#root .bkh,#root .bkr{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) 84px 38px 38px}#root .bkr .stp.rps{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;height:40px;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden}#root .bkr .stp.rps input{border:0;background:transparent;border-radius:0;height:38px}#root .bkr .stp.rps button{height:38px;width:26px;padding:0;min-height:0;font-size:17px}#root .bkr .stp:not(.rps){grid-template-columns:24px 1fr 24px}#root .bkc,#root .bkp{width:38px}';document.head.appendChild(st)})();
+var _bh59=blocksHtml;
+blocksHtml=function(x,en,plan,last){
+  var h=_bh59(x,en,plan,last);
+  return h.replace(/<input data-f="brp" data-b="(\d+)"([^>]*)>/g,function(m,i,rest){
+    return '<span class="stp rps"><button type="button" data-act="blkr" data-b="'+i+'" data-d="-1" aria-label="Menos uma repetição">−</button>'+m+'<button type="button" data-act="blkr" data-b="'+i+'" data-d="1" aria-label="Mais uma repetição">+</button></span>';
+  });
+};
+var _fc59=fatClick;
+fatClick=function(a,b){
+  if(a==='blkr'&&S.active){
+    var c=actEx(),en=blkEnsure(c),i=+b.dataset.b,bl=en.blocks[i];
+    if(bl){
+      var inp=document.querySelector('input[data-f="brp"][data-b="'+i+'"]'),cur=parseInt(inp?inp.value:bl.reps,10)||0;
+      bl.reps=String(Math.max(1,Math.min(99,cur+(+b.dataset.d))));
+      bkSync(en);saveSes(S.active.sid);render();
+    }
+    return true;
+  }
+  return _fc59(a,b);
+};
 
 render();
 
