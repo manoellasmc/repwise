@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 15:17 UTC"</script>
+<script>window.APPV="03/12 15:49 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3972,6 +3972,26 @@ function parFix(ses){
     lsSet('pw2-par-mig2',1);
   }catch(e){}
 })();
+
+/* ===== Ficha: botão para remover o aquecimento (ex.: "1 × 25 + 3 × 20" vira "3 × 20") ===== */
+function wuStrip(s){
+  s=String(s||'');var m=s.match(/^\s*1\s*[×x]\s*\d+\s*\+\s*(.+)$/);
+  return m&&/\d+\s*[×x]\s*\d+/.test(m[1])?m[1].trim():null;
+}
+var _fh59=formHtml;
+formHtml=function(x){
+  var h=_fh59(x),cur=x&&x.sets;
+  if(!cur||wuStrip(cur)===null)return h;
+  var i=h.lastIndexOf('<div class="acts">');
+  return h.slice(0,i)+'<button class="btn block" type="button" data-act="rmwarm" style="margin-bottom:10px">Remover aquecimento (fica '+esc(wuStrip(cur))+')</button>'+h.slice(i);
+};
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-act=rmwarm]');if(!b)return;
+  e.stopPropagation();e.preventDefault();
+  var inp=document.getElementById('f-sets');if(!inp)return;
+  var n=wuStrip(inp.value);if(n===null)return;
+  inp.value=n;b.remove();
+},true);
 
 render();
 
