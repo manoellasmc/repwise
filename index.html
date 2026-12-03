@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 16:27 UTC"</script>
+<script>window.APPV="03/12 16:29 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2895,7 +2895,7 @@ document.head.appendChild(st)})();
 blocksHtml=function(x,en,plan,last){
   var bl=blocksOf(x,en,last),firstW=-1,h=pastBanner()+careNote(x),side=plan.side?' por lado':'';
   bl.forEach(function(q,i){if(!q.warm&&firstW<0)firstW=i});
-  h+='<div class="bkh"><span class="hc">Carga</span><span>Reps'+(side?' / lado':'')+'</span><span>Séries</span><span></span><span></span></div>';
+  h+='<div class="bkh"><span class="hc">Carga</span><span>Reps'+(side?'/lado':'')+'</span><span>Séries</span><span></span><span></span></div>';
   bl.forEach(function(b,i){
     var n=Math.max(1,+b.n||1),tag=b.warm?'Aquecimento':(firstW>=0&&i>firstW?'Série diferente':''),last_=i===bl.length-1;
     if(tag)h+='<div class="bkt"><span>'+tag+'</span>'+(bl.length>1?'<button data-act="blkrm" data-b="'+i+'" aria-label="Remover bloco">×</button>':'')+'</div>';
@@ -4038,10 +4038,14 @@ viewActive=function(){
     var d=0,i=a,re=/<div\b|<\/div>/g,m;re.lastIndex=a;
     while((m=re.exec(h))){if(m[0]==='</div>'){d--;if(d===0){i=m.index+6;break}}else d++}
     if(!i||i===a)return h;
-    var line='<div class="aktot" style="text-align:right;font-size:12px;color:var(--muted);margin:-2px 2px 8px" aria-live="polite">≈ <b style="color:var(--ink)">'+kcRound(t)+' kcal</b> queimadas até agora</div>';
+    var line='<div class="aktot" style="text-align:right;font-size:12px;color:var(--muted);margin:-2px 2px 8px;line-height:1.35" aria-live="polite">≈ <b style="color:var(--ink)">'+kcRound(t)+' kcal</b><br>queimadas até agora</div>';
     return h.slice(0,i)+line+h.slice(i);
   }catch(e){return h}
 };
+
+(function(){var st=document.createElement('style');st.textContent='#root .bkh{letter-spacing:.02em}#root .bkh span{text-align:center;white-space:nowrap;min-width:0;letter-spacing:.02em;font-size:9.5px}#root .bkh .hc{text-align:center}';document.head.appendChild(st)})();
+
+(function(){var st=document.createElement('style');st.textContent='@media (max-width:360px){#root .bkh,#root .bkr{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr)}#root .bkh span:nth-child(n+4){display:none}#root .bkr .bkc{grid-column:1 / span 2;width:auto}#root .bkr .bkp,#root .bkr>span:last-child{grid-column:3;width:auto}#root .bkr .stp:not(.rps){grid-template-columns:22px 1fr 22px}}';document.head.appendChild(st)})();
 
 render();
 
