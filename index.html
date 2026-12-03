@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 16:23 UTC"</script>
+<script>window.APPV="03/12 16:27 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4022,6 +4022,25 @@ fatClick=function(a,b){
     return true;
   }
   return _fc59(a,b);
+};
+
+/* ===== Treino em andamento: total de calorias queimadas até agora, logo abaixo do Sair ===== */
+function sesKcalNow(s){
+  try{var kg=kgNow(),f=sesFicha(s);if(!kg||!f)return null;var m=exKMap(f,s,kg),t=0;Object.keys(m).forEach(function(q){t+=m[q]});return t}catch(e){return null}
+}
+var _va59=viewActive;
+viewActive=function(){
+  var h=_va59();
+  try{
+    if(!S.active||S.td&&S.td.on)return h;
+    var s=S.ses[S.active.sid],t=s&&sesKcalNow(s);if(t===null||t===undefined)return h;
+    var a=h.indexOf('<div class="ahead">');if(a<0)return h;
+    var d=0,i=a,re=/<div\b|<\/div>/g,m;re.lastIndex=a;
+    while((m=re.exec(h))){if(m[0]==='</div>'){d--;if(d===0){i=m.index+6;break}}else d++}
+    if(!i||i===a)return h;
+    var line='<div class="aktot" style="text-align:right;font-size:12px;color:var(--muted);margin:-2px 2px 8px" aria-live="polite">≈ <b style="color:var(--ink)">'+kcRound(t)+' kcal</b> queimadas até agora</div>';
+    return h.slice(0,i)+line+h.slice(i);
+  }catch(e){return h}
 };
 
 render();
