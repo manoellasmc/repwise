@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 17:12 UTC"</script>
+<script>window.APPV="03/12 17:13 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4077,6 +4077,22 @@ render=function(){
   }catch(e){}
   return out;
 };
+
+/* ===== Abas do rodapé: o marcador rosa desliza até a aba ativa ===== */
+(function(){var st=document.createElement('style');st.textContent='#nav .in{position:relative}#nav button[aria-current=page]::before{display:none!important}#nav .nav-ind{position:absolute;top:0;left:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--accent);pointer-events:none;will-change:transform}';document.head.appendChild(st)})();
+function navPlace(anim){
+  var bar=document.querySelector('#nav .in');if(!bar)return;
+  var act=bar.querySelector('button[aria-current=page]');if(!act||!act.offsetWidth)return;
+  var ind=bar.querySelector('.nav-ind'),first=false;
+  if(!ind){ind=document.createElement('i');ind.className='nav-ind';bar.appendChild(ind);first=true}
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ind.style.transition=(first||!anim||still)?'none':'transform .28s cubic-bezier(.4,0,.2,1)';
+  ind.style.transform='translateX('+Math.round(act.offsetLeft+act.offsetWidth/2-14)+'px)';
+}
+var _r59n=render;
+render=function(){var o=_r59n.apply(this,arguments);try{navPlace(true)}catch(e){}return o};
+window.addEventListener('resize',function(){try{navPlace(false)}catch(e){}});
+try{navPlace(false)}catch(e){}
 
 render();
 
