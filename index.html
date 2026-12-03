@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 15:08 UTC"</script>
+<script>window.APPV="03/12 15:09 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3902,12 +3902,32 @@ dBody=function(d){
   var i=h.lastIndexOf('</div>');return i<0?h+x:h.slice(0,i)+x+h.slice(i);
 };
 
-/* cartão visível no topo do Diário: média dos dias lançados (e hoje, se já tiver algo) */
-var _vd57=viewDiario;
-viewDiario=function(){
-  var h=_vd57(),a=ntAvg();if(!a)return h;
-  var card='<div class="card"><div class="pad cmp">'+hintTitle('nutmap','Nutrientes (média dos dias)','Soma o que foi lançado e calcula ferro, cálcio, fibra e vitamina C com a tabela TACO (4ª ed.), média de '+a.n+' dia(s) lançado(s). Só entram os alimentos que a TACO tem: restaurante, doces, pão de leite, massa de pastel e cappuccino ficam de fora; hoje conta cobertura de '+Math.round(a.cov*100)+'% das calorias. Legumes e saladas só contam se forem lançados. As barras comparam com valores gerais de referência para mulheres adultas (ferro 18 mg, cálcio 1000 mg, fibra 25 g, vitamina C 75 mg), sem avaliação de saúde. Vitamina B12 não está na TACO.')+ntRows(a.t)+'<p class="nnote">Cobertura '+Math.round(a.cov*100)+'% das calorias · toque num dia para ver o detalhe</p></div></div>';
-  return card+h;
+/* sub-aba "Nutrientes" em Saúde: tabela por dia + média */
+(function(){var st=document.createElement('style');st.textContent='#root .ntab{width:100%;border-collapse:collapse;font-size:13px}#root .ntab th{font-size:11px;font-weight:600;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}#root .ntab th:first-child,#root .ntab td:first-child{text-align:left}#root .ntab td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#root .ntab tr.avg td{font-weight:700;background:var(--soft,rgba(0,0,0,.04))}#root .ntab small{display:block;font-size:11px;color:var(--muted);font-weight:400}#root .ntab .lo{color:var(--muted)}';document.head.appendChild(st)})();
+function ntDow(d){var n=['dom','seg','ter','qua','qui','sex','sáb'],x=new Date(d+'T12:00:00');return n[x.getDay()]+' '+d.slice(8,10)+'/'+d.slice(5,7)}
+function viewNutr(){
+  var ds=Object.keys(S.diary||{}).filter(function(d){return (S.diary[d]||[]).length}).sort().reverse();
+  var a=ntAvg(),hd='<tr><th>Dia</th><th>Ferro<small>mg</small></th><th>Cálcio<small>mg</small></th><th>Fibra<small>g</small></th><th>Vit. C<small>mg</small></th><th>Cob.</th></tr>';
+  var rows='<tr class="avg"><td>Referência<small>mulher adulta</small></td><td>'+NREF.fe+'</td><td>'+NREF.ca+'</td><td>'+NREF.fib+'</td><td>'+NREF.c+'</td><td></td></tr>';
+  if(a)rows+='<tr class="avg"><td>Média<small>'+a.n+' dia'+(a.n>1?'s':'')+'</small></td><td>'+ntFmt('fe',a.t.fe)+'</td><td>'+ntFmt('ca',a.t.ca)+'</td><td>'+ntFmt('fib',a.t.fib)+'</td><td>'+ntFmt('c',a.t.c)+'</td><td>'+Math.round(a.cov*100)+'%</td></tr>';
+  ds.forEach(function(d){var r=ntDay(d);rows+='<tr><td>'+ntDow(d)+(d===todayIso?'<small>hoje (parcial)</small>':'')+'</td><td>'+ntFmt('fe',r.t.fe)+'</td><td>'+ntFmt('ca',r.t.ca)+'</td><td>'+ntFmt('fib',r.t.fib)+'</td><td>'+ntFmt('c',r.t.c)+'</td><td class="lo">'+Math.round(r.cov*100)+'%</td></tr>'});
+  var info=hintTitle('nutmap','Nutrientes','Valores calculados com a tabela TACO (4ª ed., NEPA/UNICAMP, 2011) sobre o que você lançou no Diário. "Cob." é a parte das calorias do dia que a TACO consegue calcular: restaurante, doces, pão de leite, massa de pastel e cappuccino ficam de fora, então os números são o mínimo que você comeu. Legumes, saladas e frutas só contam se forem lançados. A linha de referência usa valores gerais para mulheres adultas (ferro 18 mg, cálcio 1000 mg, fibra 25 g, vitamina C 75 mg) e serve de visão geral, não de avaliação de saúde. Vitamina B12 não está na TACO, por isso não aparece.');
+  return '<div class="card"><div class="pad cmp">'+info+(ds.length?'<div style="overflow-x:auto"><table class="ntab">'+hd+rows+'</table></div>':'<p class="nnote">Lance refeições no Diário calórico para ver os nutrientes aqui.</p>')+'</div></div>';
+}
+var _vs57=viewSaude;
+viewSaude=function(){
+  var tab='<button role="tab" data-act="sau" data-v="nutr" aria-pressed="'+(S.sau==='nutr')+'">Nutrientes</button>';
+  if(S.sau==='nutr'){
+    var r0=_vs57(),k0='<div class="kicker" style="margin:2px 4px 8px">Saúde</div>',tabs=r0.slice(r0.indexOf('<div class="subt"'));tabs=tabs.slice(0,tabs.indexOf('</div>')+6);
+    tabs=tabs.replace(/(<button role="tab" data-act="sau" data-v="corpo"[^>]*>Corpo e metas<\/button>)/,'$1'+tab);return k0+tabs+viewNutr();
+  }
+  var r=_vs57();
+  return r.replace(/(<button role="tab" data-act="sau" data-v="corpo"[^>]*>Corpo e metas<\/button>)/,'$1'+tab);
+};
+var _fc57=fatClick;
+fatClick=function(a,b){
+  if(a==='sau'&&b&&b.dataset&&b.dataset.v==='nutr'){S.sau='nutr';S.dadd=null;render();window.scrollTo(0,0);return true}
+  return _fc57(a,b);
 };
 
 /* ===== Correção de 01/12: Hack 25 kg por lado (50 total) e Avanço 7 kg por lado (era 14) ===== */
