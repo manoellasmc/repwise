@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 15:01 UTC"</script>
+<script>window.APPV="03/12 15:08 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3900,6 +3900,14 @@ var _db57=dBody;
 dBody=function(d){
   var h=_db57(d),x=ntBox(d);if(!x)return h;
   var i=h.lastIndexOf('</div>');return i<0?h+x:h.slice(0,i)+x+h.slice(i);
+};
+
+/* cartão visível no topo do Diário: média dos dias lançados (e hoje, se já tiver algo) */
+var _vd57=viewDiario;
+viewDiario=function(){
+  var h=_vd57(),a=ntAvg();if(!a)return h;
+  var card='<div class="card"><div class="pad cmp">'+hintTitle('nutmap','Nutrientes (média dos dias)','Soma o que foi lançado e calcula ferro, cálcio, fibra e vitamina C com a tabela TACO (4ª ed.), média de '+a.n+' dia(s) lançado(s). Só entram os alimentos que a TACO tem: restaurante, doces, pão de leite, massa de pastel e cappuccino ficam de fora; hoje conta cobertura de '+Math.round(a.cov*100)+'% das calorias. Legumes e saladas só contam se forem lançados. As barras comparam com valores gerais de referência para mulheres adultas (ferro 18 mg, cálcio 1000 mg, fibra 25 g, vitamina C 75 mg), sem avaliação de saúde. Vitamina B12 não está na TACO.')+ntRows(a.t)+'<p class="nnote">Cobertura '+Math.round(a.cov*100)+'% das calorias · toque num dia para ver o detalhe</p></div></div>';
+  return card+h;
 };
 
 /* ===== Correção de 01/12: Hack 25 kg por lado (50 total) e Avanço 7 kg por lado (era 14) ===== */
