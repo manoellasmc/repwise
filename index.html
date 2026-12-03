@@ -4047,6 +4047,10 @@ viewActive=function(){
 
 (function(){var st=document.createElement('style');st.textContent='@media (max-width:360px){#root .bkh,#root .bkr{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr)}#root .bkh span:nth-child(n+4){display:none}#root .bkr .bkc{grid-column:1 / span 2;width:auto}#root .bkr .bkp,#root .bkr>span:last-child{grid-column:3;width:auto}#root .bkr .stp:not(.rps){grid-template-columns:22px 1fr 22px}}';document.head.appendChild(st)})();
 
+/* Saúde: sem o título "Saúde" acima das abas */
+var _vs59=viewSaude;
+viewSaude=function(){return _vs59().replace('<div class="kicker" style="margin:2px 4px 8px">Saúde</div>','')};
+
 render();
 
 /* ---------- sincronização ---------- */
