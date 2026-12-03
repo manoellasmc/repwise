@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 17:15 UTC"</script>
+<script>window.APPV="03/12 17:19 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3843,7 +3843,7 @@ function todayStrDone(){return sessionOn(todayIso).some(function(id){var s=S.ses
         if(d.diary){S.diary=d.diary;lsSet('pw2-diary',S.diary)}
         if(d.dpre){S.dpre=d.dpre;lsSet('pw2-dpre',S.dpre)}
         saveOff();lsSet('pw2-ses',S.ses);Object.keys(S.ses).forEach(function(id){saveSes(id)});saveCfg();savePro();
-        lsSet(FLAG,1);b.remove();render();
+        try{if(typeof bkExtras==='function')bkExtras(d)}catch(e){}lsSet(FLAG,1);b.remove();render();
       }catch(e){var m=document.getElementById('sbk-msg');if(m)m.textContent='Não deu certo: '+e.message}
     },true);
   }
@@ -4127,6 +4127,113 @@ var _fc59p=fatClick;
 fatClick=function(a,b){
   if(a==='pedit'){var k=b.dataset.k;S.pedit[k]=!S.pedit[k];render();return true}
   return _fc59p(a,b);
+};
+
+/* ===== Saúde → Medidas do corpo (circunferências em cm) ===== */
+S.meas=lsGet('pw2-meas')||[];S.mf=null;S.mconf=null;S.mopen={};
+function saveMeas(){lsSet('pw2-meas',S.meas)}
+var MEDS=[['cintura','Cintura'],['abdomen','Abdômen'],['quadril','Quadril'],['torax','Tórax / busto'],['bracoD','Braço direito'],['bracoE','Braço esquerdo'],['coxaD','Coxa direita'],['coxaE','Coxa esquerda'],['pant','Panturrilha']];
+function mNum(v){var n=dNum(v);return n>0?Math.round(n*10)/10:0}
+function mFmt(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function mSorted(){return S.meas.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:(a.id<b.id?-1:1)})}
+function mSeries(k){return mSorted().filter(function(e){return e.c&&e.c[k]>0}).map(function(e){return {d:e.d,v:e.c[k]}})}
+function mDate(d){return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)}
+(function(){var st=document.createElement('style');st.textContent='#root .mtab{width:100%;border-collapse:collapse;font-size:13px}#root .mtab th{font-size:10px;font-weight:600;color:var(--muted);text-align:right;padding:6px 3px;border-bottom:1px solid var(--line);letter-spacing:.02em;text-transform:uppercase}#root .mtab td{padding:9px 3px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#root .mtab th:first-child,#root .mtab td:first-child{text-align:left;font-weight:600}#root .mtab .lo{color:var(--muted)}#root .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#root .mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}#root .mrow small{display:block;color:var(--muted);font-size:11px}#root .mrow .mact{display:flex;gap:6px}#root .mrow .mact button{min-height:36px;padding:4px 10px;font-size:12px}#root .subt{gap:10px;overflow-x:auto;scrollbar-width:none}#root .subt button{white-space:nowrap}';document.head.appendChild(st)})();
+function medForm(){
+  var F=S.mf,h='<div class="card"><div class="pad cmp"><div class="kicker">'+(F.id?'Editar medição':'Nova medição')+'</div><label class="field">DATA<input type="date" data-mf="d" value="'+esc(F.d)+'"></label><div class="mgrid">';
+  MEDS.forEach(function(m){h+='<label class="field">'+m[1].replace(' direito',' D').replace(' direita',' D').replace(' esquerdo',' E').replace(' esquerda',' E').toUpperCase()+' (CM)<input data-mf="'+m[0]+'" inputmode="decimal" value="'+esc(F.v[m[0]]||'')+'" placeholder="ex.: 72,5"></label>'});
+  h+='</div><label class="field">ANOTAÇÃO<input data-mf="note" value="'+esc(F.note||'')+'" placeholder="ex.: de manhã, em jejum"></label>';
+  if(F.err)h+='<div class="note" style="margin:0">'+esc(F.err)+'</div>';
+  return h+'<div class="acts"><button class="btn pri" data-act="medsave">Salvar</button><button class="btn" data-act="medx">Cancelar</button></div></div></div>';
+}
+function viewMed(){
+  var h='';
+  var info=hintTitle('medinfo','Medidas do corpo','Circunferências em centímetros. Meça sempre no mesmo ponto, com fita sem apertar, no mesmo horário e de preferência em jejum. Cintura: na parte mais estreita do tronco; abdômen: na altura do umbigo; quadril: na parte mais larga; braço, coxa e panturrilha: no ponto mais largo. Retenção de líquido, ciclo menstrual e refeição recente mudam as medidas de um dia para o outro, então compare a tendência de semanas, não de um dia. O app só mostra a diferença, sem dizer se é bom ou ruim.');
+  var s=mSorted();
+  h+='<div class="card"><div class="pad cmp">'+info;
+  if(!s.length)h+='<p class="nnote">Nenhuma medição ainda. Toque em Nova medição para começar.</p>';
+  else{
+    var rows='';
+    MEDS.forEach(function(m){
+      var sr=mSeries(m[0]);if(!sr.length)return;
+      var f=sr[0],l=sr[sr.length-1],p=sr.length>1?sr[sr.length-2]:null;
+      var dlt=sr.length>1?l.v-f.v:null,dp=p?l.v-p.v:null;
+      var sg=function(x){return x===null?'<span class="lo">—</span>':(x>0?'+':x<0?'−':'')+mFmt(Math.abs(x))};
+      rows+='<tr><td>'+m[1]+'</td><td>'+mFmt(f.v)+'</td><td>'+mFmt(l.v)+'</td><td>'+sg(dp)+'</td><td>'+sg(dlt)+'</td></tr>';
+    });
+    h+='<div style="overflow-x:auto"><table class="mtab"><tr><th>Medida (cm)</th><th>1ª</th><th>Última</th><th>vs ant.</th><th>vs 1ª</th></tr>'+rows+'</table></div><p class="nnote">Última medição: '+mDate(s[s.length-1].d)+' · '+s.length+' medição'+(s.length>1?'ões':'')+' registrada'+(s.length>1?'s':'')+'.</p>';
+  }
+  h+='</div></div>';
+  if(S.mf)h+=medForm();
+  else h+='<div class="pad" style="padding-top:0"><button class="btn pri block" data-act="medopen">+ Nova medição</button></div>';
+  if(s.length){
+    var list='';
+    s.slice().reverse().forEach(function(e){
+      var vals=MEDS.filter(function(m){return e.c&&e.c[m[0]]>0}).map(function(m){return m[1].replace(' direito',' D').replace(' direita',' D').replace(' esquerdo',' E').replace(' esquerda',' E').replace('Tórax / busto','Tórax')+' '+mFmt(e.c[m[0]])}).join(' · ');
+      list+='<div class="mrow"><div><b>'+mDate(e.d)+'</b><small>'+esc(vals)+(e.note?' · “'+esc(e.note)+'”':'')+'</small></div><div class="mact"><button class="btn sm" data-act="mededit" data-id="'+esc(e.id)+'">Editar</button><button class="btn sm'+(S.mconf===e.id?' dng':'')+'" data-act="meddel" data-id="'+esc(e.id)+'">'+(S.mconf===e.id?'Confirmar':'×')+'</button></div></div>';
+    });
+    h+='<div class="card"><div class="pad cmp">'+accBox('medhist','Histórico','Todas as medições',list)+'</div></div>';
+  }
+  return h;
+}
+function medTabs(act){
+  var T=[['diario','Diário'],['corpo','Corpo e metas'],['nutr','Nutrientes'],['med','Medidas']];
+  return '<div class="subt" role="tablist">'+T.map(function(t){return '<button role="tab" data-act="sau" data-v="'+t[0]+'" aria-pressed="'+(act===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
+}
+var _vs60=viewSaude;
+viewSaude=function(){
+  var med=S.sau==='med';
+  if(med){return medTabs('med')+viewMed()}
+  var r=_vs60();
+  return r.replace(/<div class="subt"[\s\S]*?<\/div>/,medTabs(S.sau));
+};
+document.addEventListener('input',function(e){
+  var t=e.target;if(!S.mf||!t||!t.getAttribute)return;var k=t.getAttribute('data-mf');if(!k)return;
+  if(k==='d')S.mf.d=t.value;else if(k==='note')S.mf.note=t.value;else S.mf.v[k]=t.value;
+},true);
+var _fc60=fatClick;
+fatClick=function(a,b){
+  var ds=(b&&b.dataset)||{};
+  if(a==='sau'&&ds.v==='med'){S.sau='med';S.dadd=null;render();window.scrollTo(0,0);return true}
+  if(a==='medopen'){S.mf={id:null,d:todayIso,v:{},note:'',err:''};render();return true}
+  if(a==='medx'){S.mf=null;render();return true}
+  if(a==='mededit'){var e=S.meas.find(function(x){return x.id===ds.id});if(e){var v={};Object.keys(e.c||{}).forEach(function(k){v[k]=String(e.c[k]).replace('.',',')});S.mf={id:e.id,d:e.d,v:v,note:e.note||'',err:''};render();window.scrollTo(0,0)}return true}
+  if(a==='medsave'){
+    var F=S.mf;if(!F)return true;var c={},n=0;
+    MEDS.forEach(function(m){var x=mNum(F.v[m[0]]);if(x>0&&x<300){c[m[0]]=x;n++}});
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(F.d||'')){F.err='Escolha a data da medição.';render();return true}
+    if(!n){F.err='Preencha pelo menos uma medida (em cm).';render();return true}
+    var rec={id:F.id||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),d:F.d,c:c,note:(F.note||'').trim()};
+    S.meas=S.meas.filter(function(x){return x.id!==rec.id});S.meas.push(rec);saveMeas();S.mf=null;render();return true;
+  }
+  if(a==='meddel'){
+    if(S.mconf!==ds.id){S.mconf=ds.id;render();return true}
+    S.meas=S.meas.filter(function(x){return x.id!==ds.id});S.mconf=null;saveMeas();render();return true;
+  }
+  return _fc60(a,b);
+};
+/* backup: inclui medidas e também caminhadas, cargas por lado e progressão */
+var _bk60=bkData;
+bkData=function(){
+  var d=JSON.parse(_bk60());d.meas=S.meas||[];d.dact=S.dact||{};d.side=S.side||{};d.prog=S.prog||{};d.v=2;return JSON.stringify(d);
+};
+function bkExtras(d){
+  try{
+    if(d.meas){S.meas=d.meas;saveMeas()}
+    if(d.dact){S.dact=d.dact;lsSet('pw2-dact',S.dact)}
+    if(d.side){S.side=d.side;lsSet('pw2-side',S.side)}
+    if(d.prog){S.prog=d.prog;lsSet('pw2-prog',S.prog)}
+  }catch(e){}
+}
+var _fc60b=fatClick;
+fatClick=function(a,b){
+  if(a==='bkrestore'){
+    var el=document.getElementById('bk-txt'),d=null;try{d=JSON.parse(el?el.value.trim():'')}catch(e){}
+    var r=_fc60b(a,b);
+    if(d&&d.app==='repwise'&&S.bk&&S.bk.msg==='Backup restaurado.'){bkExtras(d);render()}
+    return r;
+  }
+  return _fc60b(a,b);
 };
 
 render();
