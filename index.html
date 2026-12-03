@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 15:09 UTC"</script>
+<script>window.APPV="03/12 15:17 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3905,15 +3905,38 @@ dBody=function(d){
 /* sub-aba "Nutrientes" em Saúde: tabela por dia + média */
 (function(){var st=document.createElement('style');st.textContent='#root .ntab{width:100%;border-collapse:collapse;font-size:13px}#root .ntab th{font-size:11px;font-weight:600;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}#root .ntab th:first-child,#root .ntab td:first-child{text-align:left}#root .ntab td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#root .ntab tr.avg td{font-weight:700;background:var(--soft,rgba(0,0,0,.04))}#root .ntab small{display:block;font-size:11px;color:var(--muted);font-weight:400}#root .ntab .lo{color:var(--muted)}';document.head.appendChild(st)})();
 function ntDow(d){var n=['dom','seg','ter','qua','qui','sex','sáb'],x=new Date(d+'T12:00:00');return n[x.getDay()]+' '+d.slice(8,10)+'/'+d.slice(5,7)}
+var NTIPS={"fe": [["Lentilha cozida", "1 concha (100 g)", 1.5, 93], ["Feijão preto cozido", "1 concha (100 g)", 1.5, 77], ["Carne moída (acém) cozida", "100 g", 2.7, 212], ["Agrião cru", "1 prato de sobremesa (50 g)", 1.6, 8]], "ca": [["Iogurte natural desnatado", "1 pote (170 g)", 266.9, 70], ["Couve refogada", "1 porção (100 g)", 177.0, 90], ["Sardinha assada", "1 filé pequeno (80 g)", 350.4, 131], ["Ricota", "2 fatias (50 g)", 126.5, 70], ["Rúcula crua", "1 prato de sobremesa (50 g)", 58.5, 6]], "fib": [["Goiaba branca com casca", "1 unidade (150 g)", 9.4, 78], ["Feijão carioca cozido", "1 concha (100 g)", 8.5, 76], ["Aveia em flocos crua", "2 colheres de sopa (30 g)", 2.7, 118], ["Brócolis cozido", "1 porção (100 g)", 3.4, 25]], "c": [["Acerola crua", "5 unidades (50 g)", 470.7, 16], ["Goiaba branca com casca", "1 unidade (150 g)", 148.8, 78], ["Laranja baía crua", "1 unidade média (150 g)", 85.3, 68], ["Kiwi cru", "1 unidade (100 g)", 70.8, 51], ["Couve refogada", "1 porção (100 g)", 76.9, 90]]};/* porções sugeridas; valores calculados da TACO */
+S.nopen=S.nopen||{};
+var NSLOT={cafe:'Café',alm:'Almoço',lanche:'Lanche',jantar:'Jantar'};
+function ntEntries(d){
+  return ((S.diary&&S.diary[d])||[]).map(function(e){
+    var o=ntParts(e),all=(e.kcal||0)*(e.q||1),cov=all?Math.min(1,o.kc/all):0;
+    var t=(NSLOT[e.slot]||e.slot)+' · '+esc(e.name);
+    if(o.kc<=0)return '<div class="nent"><b>'+t+'</b><span class="lo">sem dados na TACO ('+Math.round(all)+' kcal)</span></div>';
+    return '<div class="nent"><b>'+t+'</b><span>Ferro '+ntFmt('fe',o.fe)+' mg · Cálcio '+ntFmt('ca',o.ca)+' mg · Fibra '+ntFmt('fib',o.fib)+' g · Vit. C '+ntFmt('c',o.c)+' mg'+(cov<.9?' <span class="lo">(parcial, '+Math.round(cov*100)+'% das kcal)</span>':'')+'</span></div>';
+  }).join('');
+}
+function ntTips(a){
+  var ks=['fe','ca','fib','c'].map(function(k){return {k:k,pc:a?a.t[k]/NREF[k]:0}}).sort(function(x,y){return x.pc-y.pc});
+  return '<div class="nhd" style="margin:14px 0 4px">O que comer para melhorar</div>'+ks.map(function(o){
+    var k=o.k,falta=a?Math.max(0,NREF[k]-a.t[k]):NREF[k],items=NTIPS[k].map(function(x){return '<div class="ntip"><span>'+x[0]+'<small>'+x[1]+'</small></span><span>+'+String(x[2]).replace('.',',')+' '+NLAB[k][1]+'<small>'+x[3]+' kcal</small></span></div>'}).join('');
+    var sum=a?(falta>0?'falta ~'+ntFmt(k,falta)+' '+NLAB[k][1]+' por dia na média':'na média, já atinge a referência'):'';
+    return accBox('ntip-'+k,NLAB[k][0],sum,items);
+  }).join('')+'<p class="nnote">Porções e valores da TACO; as porções são sugestões de tamanho comum. Escolha o que combina com seu plano e suas calorias. Isso é só informativo, não substitui orientação de nutricionista ou médico.</p>';
+}
 function viewNutr(){
   var ds=Object.keys(S.diary||{}).filter(function(d){return (S.diary[d]||[]).length}).sort().reverse();
   var a=ntAvg(),hd='<tr><th>Dia</th><th>Ferro<small>mg</small></th><th>Cálcio<small>mg</small></th><th>Fibra<small>g</small></th><th>Vit. C<small>mg</small></th><th>Cob.</th></tr>';
   var rows='<tr class="avg"><td>Referência<small>mulher adulta</small></td><td>'+NREF.fe+'</td><td>'+NREF.ca+'</td><td>'+NREF.fib+'</td><td>'+NREF.c+'</td><td></td></tr>';
   if(a)rows+='<tr class="avg"><td>Média<small>'+a.n+' dia'+(a.n>1?'s':'')+'</small></td><td>'+ntFmt('fe',a.t.fe)+'</td><td>'+ntFmt('ca',a.t.ca)+'</td><td>'+ntFmt('fib',a.t.fib)+'</td><td>'+ntFmt('c',a.t.c)+'</td><td>'+Math.round(a.cov*100)+'%</td></tr>';
-  ds.forEach(function(d){var r=ntDay(d);rows+='<tr><td>'+ntDow(d)+(d===todayIso?'<small>hoje (parcial)</small>':'')+'</td><td>'+ntFmt('fe',r.t.fe)+'</td><td>'+ntFmt('ca',r.t.ca)+'</td><td>'+ntFmt('fib',r.t.fib)+'</td><td>'+ntFmt('c',r.t.c)+'</td><td class="lo">'+Math.round(r.cov*100)+'%</td></tr>'});
-  var info=hintTitle('nutmap','Nutrientes','Valores calculados com a tabela TACO (4ª ed., NEPA/UNICAMP, 2011) sobre o que você lançou no Diário. "Cob." é a parte das calorias do dia que a TACO consegue calcular: restaurante, doces, pão de leite, massa de pastel e cappuccino ficam de fora, então os números são o mínimo que você comeu. Legumes, saladas e frutas só contam se forem lançados. A linha de referência usa valores gerais para mulheres adultas (ferro 18 mg, cálcio 1000 mg, fibra 25 g, vitamina C 75 mg) e serve de visão geral, não de avaliação de saúde. Vitamina B12 não está na TACO, por isso não aparece.');
-  return '<div class="card"><div class="pad cmp">'+info+(ds.length?'<div style="overflow-x:auto"><table class="ntab">'+hd+rows+'</table></div>':'<p class="nnote">Lance refeições no Diário calórico para ver os nutrientes aqui.</p>')+'</div></div>';
+  ds.forEach(function(d){var r=ntDay(d),o=!!S.nopen[d];
+    rows+='<tr><td><button class="ntday" data-act="nopen" data-d="'+d+'" aria-expanded="'+o+'">'+(o?'▾ ':'▸ ')+ntDow(d)+'</button>'+(d===todayIso?'<small>hoje (parcial)</small>':'')+'</td><td>'+ntFmt('fe',r.t.fe)+'</td><td>'+ntFmt('ca',r.t.ca)+'</td><td>'+ntFmt('fib',r.t.fib)+'</td><td>'+ntFmt('c',r.t.c)+'</td><td class="lo">'+Math.round(r.cov*100)+'%</td></tr>';
+    if(o)rows+='<tr class="nopen"><td colspan="6">'+ntEntries(d)+'</td></tr>';
+  });
+  var info=hintTitle('nutmap','Nutrientes','Valores calculados com a tabela TACO (4ª ed., NEPA/UNICAMP, 2011) sobre o que você lançou no Diário. Toque num dia para ver o que cada refeição trouxe. "Cob." é a parte das calorias do dia que a TACO consegue calcular: restaurante, doces, pão de leite, massa de pastel e cappuccino ficam de fora, então os números são o mínimo que você comeu. Legumes, saladas e frutas só contam se forem lançados. A linha de referência usa valores gerais para mulheres adultas (ferro 18 mg, cálcio 1000 mg, fibra 25 g, vitamina C 75 mg) e serve de visão geral, não de avaliação de saúde. Vitamina B12 não está na TACO, por isso não aparece.');
+  return '<div class="card"><div class="pad cmp">'+info+(ds.length?'<div style="overflow-x:auto"><table class="ntab">'+hd+rows+'</table></div>'+ntTips(a):'<p class="nnote">Lance refeições no Diário calórico para ver os nutrientes aqui.</p>')+'</div></div>';
 }
+(function(){var st=document.createElement('style');st.textContent='#root .ntday{background:transparent;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;min-height:32px;text-align:left}#root .ntab tr.nopen td{text-align:left;background:var(--soft,rgba(0,0,0,.04));padding:6px 8px 10px}#root .nent{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.35}#root .nent:last-child{border-bottom:0}#root .nent b{font-size:13px}#root .ntip{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}#root .ntip small{display:block;font-size:11px;color:var(--muted)}#root .ntip span:last-child{text-align:right;white-space:nowrap}';document.head.appendChild(st)})();
 var _vs57=viewSaude;
 viewSaude=function(){
   var tab='<button role="tab" data-act="sau" data-v="nutr" aria-pressed="'+(S.sau==='nutr')+'">Nutrientes</button>';
@@ -3926,6 +3949,7 @@ viewSaude=function(){
 };
 var _fc57=fatClick;
 fatClick=function(a,b){
+  if(a==='nopen'){S.nopen[b.dataset.d]=!S.nopen[b.dataset.d];render();return true}
   if(a==='sau'&&b&&b.dataset&&b.dataset.v==='nutr'){S.sau='nutr';S.dadd=null;render();window.scrollTo(0,0);return true}
   return _fc57(a,b);
 };
