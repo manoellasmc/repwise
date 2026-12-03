@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="02/12 16:41 UTC"</script>
+<script>window.APPV="03/12 14:35 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3595,10 +3595,12 @@ document.head.appendChild(st)})();
 var MB_PAO={frances:{n:'Pão francês',k:150,p:4.5},leite:{n:'Pão de leite',k:150,p:4.5},forma:{n:'Pão de forma (fatia)',k:65,p:2},integral:{n:'Pão integral (fatia)',k:60,p:2.5},outro:{n:'Outro pão',k:150,p:4}};
 var MB_AZ={'0':{n:'',k:0},spray:{n:'azeite em spray',k:10},colher:{n:'1 colher de chá de azeite',k:40}};
 var MB_PROT={frango:{n:'frango',k:164,p:31},moida:{n:'carne moída',k:215,p:26},patinho:{n:'patinho/bife grelhado',k:190,p:32}};
+var MB_MARG={k:4.6};/* Becel zero lactose: 46 kcal por 10 g (tabela da embalagem), sem proteína relevante */
 var MB_OVO={k:70,p:6},MB_QJ={k:60,p:4.4};/* fatia de 20 g de mussarela */
 S.mb=null;
 function mbDef(slot){
-  if(slot==='cafe')return {k:'cafe',pao:'frances',np:1,pk:150,ovos:2,qj:0,az:'0',fr:0};
+  if(slot==='cafe')return {k:'cafe',pao:'frances',np:1,pk:150,ovos:2,qj:0,az:'0',fr:0,mg:0};
+  if(slot==='lanche')return {k:'cafe',pao:'leite',np:1,pk:150,ovos:0,qj:0,az:'0',fr:0,mg:5};
   if(slot==='alm')return {k:'alm',arroz:120,feij:100,pr:'frango',pg:150,az:'colher'};
   return {k:'jantar',tipo:'pastel',n:4,rec:'frango',g:50,qj:0};
 }
@@ -3611,7 +3613,8 @@ function mbCalc(m){
     if(m.ovos>0){k+=MB_OVO.k*m.ovos;p+=MB_OVO.p*m.ovos;nm.push(m.ovos+(m.ovos===1?' ovo':' ovos'))}
     if(m.fr>0){k+=1.64*dNum(m.fr);p+=.31*dNum(m.fr);nm.push(dNum(m.fr)+' g de frango desfiado')}
     if(m.qj>0){k+=MB_QJ.k*m.qj;p+=MB_QJ.p*m.qj;nm.push((m.qj===.5?'½ fatia':m.qj===1?'1 fatia':String(m.qj).replace('.',',')+(m.qj<2?' fatia':' fatias'))+' de queijo')}
-    var az=MB_AZ[m.az];if(az&&az.k){k+=az.k;nm.push(az.n)}else if(nm.length)nm.push('sem azeite');
+    if(dNum(m.mg)>0){k+=MB_MARG.k*dNum(m.mg);nm.push(dNum(m.mg)+' g de margarina Becel zero lactose')}
+    var az=MB_AZ[m.az];if(az&&az.k){k+=az.k;nm.push(az.n)}else if(nm.length&&m.k==='cafe'&&m.s!=='lanche'&&!dNum(m.mg))nm.push('sem azeite');
   }else if(m.k==='alm'){
     var ar=dNum(m.arroz),fj=dNum(m.feij),pg=dNum(m.pg),pr=MB_PROT[m.pr];
     if(ar>0){k+=1.28*ar;p+=.025*ar;nm.push(ar+' g de arroz')}
@@ -3641,7 +3644,7 @@ function mbForm(d,slot){
     h+=mbSel('pao',m.pao,[['frances','Pão francês'],['leite','Pão de leite'],['forma','Pão de forma (fatia)'],['integral','Pão integral (fatia)'],['outro','Outro pão']],'PÃO');
     if(m.pao==='outro')h+=mbNum('pk',m.pk,'KCAL POR UNIDADE DO PÃO');
     h+=mbStepper('np',m.np,0,8,1,'Quantidade de pão')+mbStepper('ovos',m.ovos,0,8,1,'Ovos')+mbStepper('qj',m.qj,0,6,.5,'Queijo (fatias de 20 g)');
-    h+=mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE')+mbNum('fr',m.fr||'','FRANGO DESFIADO (G), SE TEVE');
+    h+=mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE')+mbNum('mg',m.mg||'','MARGARINA (G) · 1 COLHER DE CHÁ ≈ 5 G')+mbNum('fr',m.fr||'','FRANGO DESFIADO (G), SE TEVE');
   }else if(m.k==='alm'){
     h+=mbNum('arroz',m.arroz,'ARROZ COZIDO (G)')+mbNum('feij',m.feij,'FEIJÃO COZIDO (G)')+mbSel('pr',m.pr,[['frango','Frango grelhado'],['moida','Carne moída'],['patinho','Patinho / bife grelhado']],'PROTEÍNA')+mbNum('pg',m.pg,'PROTEÍNA (G, COZIDA)')+mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE');
   }else{
@@ -3660,7 +3663,6 @@ function mbForm(d,slot){
 document.head.appendChild(st)})();
 var _dap52=dAddPanel;
 dAddPanel=function(d,slot){
-  if(slot==='lanche')return _dap52(d,slot);
   if(S.mb&&S.mb.d===d&&S.mb.s===slot)return mbForm(d,slot);
   return '<button class="btn mbopen" data-act="mbopen" data-d="'+d+'" data-s="'+slot+'">Montar refeição</button>'+_dap52(d,slot);
 };
@@ -3735,6 +3737,13 @@ fatClick=function(a,b){
   return _fc53(a,b);
 };
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-dwk')&&S.dwk){S.dwk.km=t.value;render()}});
+
+/* 02/12/2026: lanche da tarde — pão de leite com margarina Becel zero lactose na chapa (quantidade não informada: 5 g, 1 colher de chá) */
+(function(){if(lsGet('pw2-lanche-seed1'))return;lsSet('pw2-lanche-seed1',1);
+  var a=S.diary['2026-12-02']=S.diary['2026-12-02']||[];
+  if(a.some(function(x){return x.slot==='lanche'&&/p[ãa]o de leite/i.test(x.name)}))return;
+  a.push({id:'seedl1',slot:'lanche',name:'Pão de leite (50 g) com margarina Becel zero lactose na chapa (≈ 5 g)',kcal:173,prot:5,q:1});saveDiary();
+})();
 /* ---- add54: cardio do dia com mais de uma atividade (adicionar outro cardio dentro do treino) ---- */
 (function(){var st=document.createElement('style');st.textContent='#root .cdmore{display:grid;gap:6px;margin:4px 0 12px}#root .cdmore .cdl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}#root .cdmore .cdb{display:flex;flex-wrap:wrap;gap:8px}#root .cdmore .cdb .btn{min-height:40px;padding:0 14px;font-size:14px}';document.head.appendChild(st)})();
 function cdLabelsOf(s){return s.ex.map(function(x){var k=String(x.id).replace(/^cardio-/,'').replace(/-\d+$/,'');var c=CARDIO.filter(function(q){return q.k===k})[0];return c?c.label:x.name}).filter(function(v,i,a){return a.indexOf(v)===i})}
