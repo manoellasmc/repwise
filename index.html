@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 16:29 UTC"</script>
+<script>window.APPV="03/12 17:10 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2514,7 +2514,7 @@ saveSes=function(id){
   }
   return _sv30(id);
 };
-function isCardioEn(e){return !!e&&(/esteira|corrida|bike|bicicleta|eliptic|escada|corda/i.test(cdNorm({name:e.n||''}))||e.g==='aerobio'||e.min!=null&&!doneSets(e).length)}
+function isCardioEn(e){return !!e&&(/esteira|corrida|bike|bicicleta|eliptic|escada|pular corda|corda de pular|corda naval/i.test(cdNorm({name:e.n||''}))||e.g==='aerobio'||e.min!=null&&!doneSets(e).length)}
 function cdEdBtn(id,k){
   var s=S.ses[id],e=s&&s.entries&&s.entries[k];if(!isCardioEn(e))return '';
   var walk=/esteira|corrida/i.test(e.n||'');
@@ -2559,7 +2559,7 @@ function syncCdTxt(){
   try{Object.keys(S.ses).forEach(function(id){
     var s=S.ses[id];if(!s||s.circ)return;var en=s.entries||{};
     Object.keys(en).forEach(function(k){var e=en[k];
-      if(e&&e.cd&&!doneSets(e).length&&(e.g==='aerobio'||/esteira|corrida|bike|bicicleta|eliptic|escada|corda/i.test(e.n||''))&&(e.min||e.kmh)){var t=cdTxt(e);if(t&&t!==e.txt)e.txt=t}});
+      if(e&&e.cd&&!doneSets(e).length&&(e.g==='aerobio'||/esteira|corrida|bike|bicicleta|eliptic|escada|pular corda|corda de pular|corda naval/i.test(e.n||''))&&(e.min||e.kmh)){var t=cdTxt(e);if(t&&t!==e.txt)e.txt=t}});
   })}catch(x){}
 }
 var _r30=render;
