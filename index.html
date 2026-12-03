@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 17:10 UTC"</script>
+<script>window.APPV="03/12 17:12 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4050,6 +4050,33 @@ viewActive=function(){
 /* Saúde: sem o título "Saúde" acima das abas */
 var _vs59=viewSaude;
 viewSaude=function(){return _vs59().replace('<div class="kicker" style="margin:2px 4px 8px">Saúde</div>','')};
+
+/* ===== Abas (.subt): o sublinhado desliza de uma aba para a outra ===== */
+(function(){var st=document.createElement('style');st.textContent='#root .subt{position:relative}#root .subt button[aria-pressed=true]{border-bottom-color:transparent!important}#root .subt .subt-ind{position:absolute;bottom:-1px;left:0;height:2px;width:0;background:var(--accent);border-radius:2px;pointer-events:none}';document.head.appendChild(st)})();
+function subtKey(bar){return Array.prototype.map.call(bar.querySelectorAll('button'),function(b){return b.getAttribute('data-v')||b.textContent}).join('|')}
+function subtGeom(){
+  var act=document.querySelector('#root .subt button[aria-pressed=true]');if(!act)return null;
+  var bar=act.parentElement,r=act.getBoundingClientRect(),bb=bar.getBoundingClientRect();
+  return {x:r.left-bb.left,w:r.width,key:subtKey(bar)};
+}
+var _r59=render;
+render=function(){
+  var prev=null;try{prev=subtGeom()}catch(e){}
+  var out=_r59.apply(this,arguments);
+  try{
+    var g=subtGeom();if(!g)return out;
+    var act=document.querySelector('#root .subt button[aria-pressed=true]'),bar=act.parentElement;
+    var ind=document.createElement('i');ind.className='subt-ind';bar.appendChild(ind);
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prev&&prev.key===g.key&&!still&&(prev.x!==g.x)){
+      ind.style.left=prev.x+'px';ind.style.width=prev.w+'px';
+      void ind.offsetWidth;
+      ind.style.transition='left .28s cubic-bezier(.4,0,.2,1),width .28s cubic-bezier(.4,0,.2,1)';
+    }
+    ind.style.left=g.x+'px';ind.style.width=g.w+'px';
+  }catch(e){}
+  return out;
+};
 
 render();
 
