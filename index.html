@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="03/12 17:13 UTC"</script>
+<script>window.APPV="03/12 17:15 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4093,6 +4093,41 @@ var _r59n=render;
 render=function(){var o=_r59n.apply(this,arguments);try{navPlace(true)}catch(e){}return o};
 window.addEventListener('resize',function(){try{navPlace(false)}catch(e){}});
 try{navPlace(false)}catch(e){}
+
+/* ===== Perfil: campos travados até tocar no lápis (Perfil, Treino, Saúde) ===== */
+S.pedit={perfil:false,treino:false,saude:false};
+(function(){var st=document.createElement('style');st.textContent='#root .pedit{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;flex:0 0 auto}#root .pedit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#root .pedit.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}#root .sec.hasedit{display:flex;justify-content:space-between;align-items:center;gap:8px}#root .card.hasedit{position:relative}#root .card.hasedit>.pedit{position:absolute;top:10px;right:10px}#root .plock input:disabled,#root .plock select:disabled,#root .plock textarea:disabled{opacity:.7;cursor:not-allowed}';document.head.appendChild(st)})();
+var PE_PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',PE_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',PE_NAME={perfil:'o perfil',treino:'as opções de treino',saude:'as opções de saúde'};
+function peBtn(k){var on=!!S.pedit[k];return '<button type="button" class="pedit'+(on?' on':'')+'" data-act="pedit" data-k="'+k+'" aria-pressed="'+on+'" aria-label="'+(on?'Concluir edição d':'Editar ')+PE_NAME[k]+'" title="'+(on?'Concluir edição':'Editar')+'">'+(on?PE_OK:PE_PEN)+'</button>'}
+function peApply(){
+  var root=document.getElementById('root');if(!root)return;
+  if(S.view!=='perfil'){S.pedit.perfil=S.pedit.treino=S.pedit.saude=false;return}
+  var targets={};
+  var first=root.querySelector('[data-f="p-nome"]');if(first)targets.perfil={box:first.closest('.card'),head:null};
+  root.querySelectorAll('.sec').forEach(function(s){
+    var t=s.textContent.trim().toLowerCase();
+    if(t==='treino'||t==='saúde'){var c=s.nextElementSibling;if(c&&c.classList.contains('pfgrp'))targets[t==='treino'?'treino':'saude']={box:c,head:s}}
+  });
+  Object.keys(targets).forEach(function(k){
+    var T=targets[k],unlocked=!!S.pedit[k];
+    var wrap=document.createElement('div');wrap.innerHTML=peBtn(k);var btn=wrap.firstChild;
+    if(T.head){T.head.classList.add('hasedit');T.head.appendChild(btn)}else if(T.box){T.box.classList.add('hasedit');T.box.appendChild(btn)}
+    if(T.box){
+      T.box.classList.toggle('plock',!unlocked);
+      T.box.querySelectorAll('input,select,textarea,button').forEach(function(el){
+        if(el.matches('[data-act=acc],[data-act=hint],.pedit'))return;
+        el.disabled=!unlocked;
+      });
+    }
+  });
+}
+var _r59p=render;
+render=function(){var o=_r59p.apply(this,arguments);try{peApply()}catch(e){}return o};
+var _fc59p=fatClick;
+fatClick=function(a,b){
+  if(a==='pedit'){var k=b.dataset.k;S.pedit[k]=!S.pedit[k];render();return true}
+  return _fc59p(a,b);
+};
 
 render();
 
