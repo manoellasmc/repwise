@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="04/12 16:29 UTC"</script>
+<script>window.APPV="04/12 16:58 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4325,6 +4325,23 @@ document.addEventListener('input',function(ev){
   var ses=S.ses[S.active.sid],fi=ses&&sesFicha(ses),x=fi&&fi.ex[S.active.i];if(!x||exMg(x)!=='aerobio')return;
   entryPatch(S.active.sid,x,{min:t.value});
 });
+/* ---- add63: lançamento retroativo (uma vez) do cardio de 04/12/2026: esteira 15 min (1,5 km, média 6 km/h) + bike 15 min, até 13:32 (relógio) ---- */
+(function(){
+  if(lsGet('pw2-ret-1204'))return;
+  var D='2026-12-04',run=CARDIO.filter(function(c){return c.k==='run'})[0],bike=CARDIO.filter(function(c){return c.k==='bike'})[0];
+  if(!run||!bike)return;
+  var ids=Object.keys(S.ses).filter(function(id){var s=S.ses[id];return s&&s.date===D&&s.fichaId==='cardio'});
+  if(ids.some(function(id){return S.ses[id].fin&&sesDone(id)>0})){lsSet('pw2-ret-1204',1);return}
+  var sid=ids.filter(function(id){return !S.ses[id].fin})[0]||(D+'_cardio');
+  var t0=new Date(2026,11,4,13,2,0).getTime(),t1=new Date(2026,11,4,13,32,0).getTime();
+  var xr={id:'cardio-run',name:run.name,sets:'15 min',load:run.load,rest:'',mg:'aerobio'},xb={id:'cardio-bike',name:bike.name,sets:'15 min',load:bike.load,rest:'',mg:'aerobio'};
+  S.ses[sid]={date:D,fichaId:'cardio',fn:'Cardio · Corrida leve + Bike',w:'',ex:[xr,xb],entries:{},fin:false,t0:t0};
+  entryPatch(sid,xr,{cd:true,min:'15',kmh:'6',dist:'1,5',inc:'',txt:'15 min · 1,5 km · 6 km/h',note:'Andando devagar e correndo de leve.'});
+  entryPatch(sid,xb,{cd:true,min:'15',kmh:'',inc:'',txt:'15 min',note:'Relógio: 15:05 · 111 kcal (Indoor Cycling, 13:17 → 13:32).'});
+  S.ses[sid].fin=true;S.ses[sid].t1=t1;saveSes(sid);
+  ids.forEach(function(id){var s=S.ses[id];if(id!==sid&&s&&!s.fin&&sesDone(id)<=0){delete S.ses[id];delSes(id)}});
+  lsSet('pw2-ret-1204',1);
+})();
 
 render();
 
