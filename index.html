@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="04/12 16:19 UTC"</script>
+<script>window.APPV="04/12 16:29 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4296,6 +4296,35 @@ cdTxt=function(e){
   var ds=String(e.dist).replace('.',',')+' km';
   if(!t)return ds;var p=t.split(' · ');p.splice(Math.min(1,p.length),0,ds);return p.join(' · ');
 };
+/* ---- add62: cardio iniciado e não concluído fica gravado (horário + valores digitados) e aparece como "Continuar" na aba Hoje ---- */
+function cdHm(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function cdPending(){
+  var r=[];
+  sesIds().forEach(function(id){var s=S.ses[id];if(!s||s.date!==todayIso||!isCardioSes(s)||s.fin||sesDone(id)>0)return;r.push(id)});
+  return r;
+}
+var _cm62=cardioMini;
+cardioMini=function(){
+  var h=_cm62(),p=cdPending();if(!p.length)return h;
+  var blk=p.map(function(id){
+    var s=S.ses[id],e=(s.entries&&s.entries[s.ex[0].id])||{},mn=+pnum(e.min);
+    return '<div class="cddone"><b>'+esc(cdLabelsOf(s).join(' + '))+'</b><span>Iniciado às '+(s.t0?cdHm(s.t0):'—')+(mn>0?' · '+mn+' min':'')+' · não concluído</span></div><button class="btn pri" data-act="cdresume" data-sid="'+esc(id)+'" style="margin-bottom:8px">Continuar</button>';
+  }).join('');
+  if(h.indexOf('data-act="cdopen">Iniciar outro</button>')>=0)return h.replace('<button class="btn pri" data-act="cdopen">Iniciar outro</button>',blk+'<button class="btn" data-act="cdopen">Iniciar outro</button>');
+  return h.replace('<button class="btn pri" data-act="cdopen">Iniciar</button>',blk+'<button class="btn" data-act="cdopen">Iniciar outro</button>');
+};
+var _vc62=viewCardio;
+viewCardio=function(ses,f,i,x,en){
+  var h=_vc62(ses,f,i,x,en);
+  if(ses&&ses.t0)h=h.replace('<div style="display:grid;grid-template-columns:repeat(','<div class="sub" style="margin:0 0 6px">Iniciado às '+cdHm(ses.t0)+'</div><div style="display:grid;grid-template-columns:repeat(');
+  return h;
+};
+/* o tempo digitado também é gravado na hora (antes só ao tocar em concluir) */
+document.addEventListener('input',function(ev){
+  var t=ev.target,f=t.dataset&&t.dataset.f;if(f!=='cmin'||!S.active)return;
+  var ses=S.ses[S.active.sid],fi=ses&&sesFicha(ses),x=fi&&fi.ex[S.active.i];if(!x||exMg(x)!=='aerobio')return;
+  entryPatch(S.active.sid,x,{min:t.value});
+});
 
 render();
 
