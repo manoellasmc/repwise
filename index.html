@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="04/12 16:58 UTC"</script>
+<script>window.APPV="04/12 18:18 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4342,6 +4342,154 @@ document.addEventListener('input',function(ev){
   ids.forEach(function(id){var s=S.ses[id];if(id!==sid&&s&&!s.fin&&sesDone(id)<=0){delete S.ses[id];delSes(id)}});
   lsSet('pw2-ret-1204',1);
 })();
+/* gerado da TACO 4ª ed. (NEPA/UNICAMP 2011), valores por 100 g do alimento como descrito */
+var FOODS={"arroz":{n:"Arroz branco cozido",k:128.0,p:2.5,fe:0.1,ca:4.0,fib:1.6,c:0.0},
+"arrozi":{n:"Arroz integral cozido",k:124.0,p:2.6,fe:0.3,ca:5.0,fib:2.7,c:0.0},
+"feijao":{n:"Feijão carioca cozido",k:76.0,p:4.8,fe:1.3,ca:27.0,fib:8.5,c:0.0},
+"feijaop":{n:"Feijão preto cozido",k:77.0,p:4.5,fe:1.5,ca:29.0,fib:8.4,c:0.0},
+"lentilha":{n:"Lentilha cozida",k:93.0,p:6.3,fe:1.5,ca:16.0,fib:7.9,c:0.0},
+"batata":{n:"Batata inglesa cozida",k:52.0,p:1.2,fe:0.2,ca:4.0,fib:1.3,c:3.8},
+"batatad":{n:"Batata-doce cozida",k:77.0,p:0.6,fe:0.2,ca:17.0,fib:2.2,c:23.8},
+"mandioca":{n:"Mandioca cozida",k:125.0,p:0.6,fe:0.1,ca:19.0,fib:1.6,c:11.1},
+"macarrao":{n:"Macarrão (cru)",k:371.0,p:10.0,fe:0.9,ca:17.0,fib:2.9,c:0.0},
+"cuscuz":{n:"Cuscuz de milho cozido",k:113.0,p:2.2,fe:0.2,ca:2.0,fib:2.1,c:0.0},
+"farinha":{n:"Farinha de mandioca torrada",k:365.0,p:1.2,fe:1.2,ca:76.0,fib:6.5,c:0.0},
+"aveia":{n:"Aveia em flocos",k:394.0,p:13.9,fe:4.4,ca:48.0,fib:9.1,c:1.4},
+"paofr":{n:"Pão francês",k:300.0,p:8.0,fe:1.0,ca:16.0,fib:2.3,c:0.0},
+"paoint":{n:"Pão de forma integral",k:253.0,p:9.4,fe:3.0,ca:132.0,fib:6.9,c:0.0},
+"frango":{n:"Peito de frango grelhado",k:159.0,p:32.0,fe:0.3,ca:5.0,fib:0.0,c:0.0},
+"frangoc":{n:"Peito de frango cozido",k:163.0,p:31.5,fe:0.3,ca:6.0,fib:0.0,c:0.0},
+"frangocru":{n:"Peito de frango cru",k:119.0,p:21.5,fe:0.4,ca:7.0,fib:0.0,c:0.0},
+"sobrecoxa":{n:"Sobrecoxa de frango sem pele assada",k:233.0,p:29.2,fe:1.2,ca:12.0,fib:0.0,c:0.0},
+"patinhog":{n:"Patinho grelhado",k:219.0,p:35.9,fe:3.0,ca:5.0,fib:0.0,c:0.0},
+"patinho":{n:"Patinho cru",k:133.0,p:21.7,fe:1.8,ca:3.0,fib:0.0,c:0.0},
+"acem":{n:"Acém moído cozido",k:212.0,p:26.7,fe:2.7,ca:4.0,fib:0.0,c:0.0},
+"contra":{n:"Contrafilé grelhado (sem gordura)",k:239.0,p:35.1,fe:2.8,ca:9.0,fib:0.0,c:0.0},
+"ovo":{n:"Ovo cozido",k:146.0,p:13.3,fe:1.5,ca:49.0,fib:0.0,c:0.0},
+"ovof":{n:"Ovo frito",k:240.0,p:15.6,fe:2.1,ca:73.0,fib:0.0,c:0.0},
+"merluza":{n:"Merluza assada",k:122.0,p:26.6,fe:0.4,ca:36.0,fib:0.0,c:0.0},
+"atum":{n:"Atum em conserva (óleo)",k:166.0,p:26.2,fe:1.2,ca:7.0,fib:0.0,c:0.0},
+"sardinha":{n:"Sardinha assada",k:164.0,p:32.2,fe:1.3,ca:438.0,fib:0.0,c:0.0},
+"tomate":{n:"Tomate",k:15.0,p:1.1,fe:0.2,ca:7.0,fib:1.2,c:21.2},
+"alface":{n:"Alface",k:11.0,p:1.3,fe:0.4,ca:38.0,fib:1.8,c:15.6},
+"pepino":{n:"Pepino",k:10.0,p:0.9,fe:0.1,ca:10.0,fib:1.1,c:5.0},
+"cenouraco":{n:"Cenoura cozida",k:30.0,p:0.8,fe:0.1,ca:26.0,fib:2.6,c:0.0},
+"brocolis":{n:"Brócolis cozido",k:25.0,p:2.1,fe:0.5,ca:51.0,fib:3.4,c:42.0},
+"abobrinha":{n:"Abobrinha cozida",k:15.0,p:1.1,fe:0.2,ca:17.0,fib:1.6,c:2.1},
+"couve":{n:"Couve refogada",k:90.0,p:1.7,fe:0.5,ca:177.0,fib:5.7,c:76.9},
+"beterraba":{n:"Beterraba cozida",k:32.0,p:1.3,fe:0.2,ca:15.0,fib:1.9,c:1.2},
+"repolho":{n:"Repolho cru",k:17.0,p:0.9,fe:0.2,ca:35.0,fib:1.9,c:18.7},
+"chuchu":{n:"Chuchu cozido",k:19.0,p:0.4,fe:0.1,ca:8.0,fib:1.0,c:5.6},
+"couvef":{n:"Couve-flor cozida",k:19.0,p:1.2,fe:0.1,ca:16.0,fib:2.1,c:23.7},
+"banana":{n:"Banana prata",k:98.0,p:1.3,fe:0.4,ca:8.0,fib:2.0,c:21.6},
+"maca":{n:"Maçã",k:56.0,p:0.3,fe:0.1,ca:2.0,fib:1.3,c:2.4},
+"laranja":{n:"Laranja pêra",k:37.0,p:1.0,fe:0.1,ca:22.0,fib:0.8,c:53.7},
+"mamao":{n:"Mamão formosa",k:45.0,p:0.8,fe:0.2,ca:25.0,fib:1.8,c:78.5},
+"manga":{n:"Manga",k:72.0,p:0.4,fe:0.1,ca:12.0,fib:1.6,c:65.5},
+"morango":{n:"Morango",k:30.0,p:0.9,fe:0.3,ca:11.0,fib:1.7,c:63.6},
+"melancia":{n:"Melancia",k:33.0,p:0.9,fe:0.2,ca:8.0,fib:0.1,c:6.1},
+"abacaxi":{n:"Abacaxi",k:48.0,p:0.9,fe:0.3,ca:22.0,fib:1.0,c:34.6},
+"abacate":{n:"Abacate",k:96.0,p:1.2,fe:0.2,ca:8.0,fib:6.3,c:8.7},
+"uva":{n:"Uva",k:53.0,p:0.7,fe:0.1,ca:7.0,fib:0.9,c:3.3},
+"queijo":{n:"Queijo mussarela",k:330.0,p:22.6,fe:0.3,ca:875.0,fib:0.0,c:0.0},
+"minas":{n:"Queijo minas frescal",k:264.0,p:17.4,fe:0.9,ca:579.0,fib:0.0,c:0.0},
+"requeijao":{n:"Requeijão cremoso",k:257.0,p:9.6,fe:0.1,ca:259.0,fib:0.0,c:0.0},
+"leited":{n:"Leite desnatado",k:0.0,p:0.0,fe:0.0,ca:134.0,fib:0.0,c:0.0},
+"leite":{n:"Leite integral",k:0.0,p:0.0,fe:0.0,ca:123.0,fib:0.0,c:0.0},
+"iogurte":{n:"Iogurte natural",k:51.0,p:4.1,fe:0.0,ca:143.0,fib:0.0,c:0.9},
+"iogurted":{n:"Iogurte natural desnatado",k:41.0,p:3.8,fe:0.0,ca:157.0,fib:0.0,c:0.3},
+"azeite":{n:"Azeite de oliva",k:884.0,p:0.0,fe:0.0,ca:0.0,fib:0.0,c:0.0},
+"margarina":{n:"Margarina com sal",k:596.0,p:0.0,fe:0.1,ca:6.0,fib:0.0,c:0.0}};
+var FGROUPS=[["Arroz, feijão e acompanhamentos",["arroz","arrozi","feijao","feijaop","lentilha","batata","batatad","mandioca","macarrao","cuscuz","farinha","aveia","paofr","paoint"]],
+["Carnes, ovos e peixes",["frango","frangoc","frangocru","sobrecoxa","patinhog","patinho","acem","contra","ovo","ovof","merluza","atum","sardinha"]],
+["Legumes e verduras",["tomate","alface","pepino","cenouraco","brocolis","abobrinha","couve","beterraba","repolho","chuchu","couvef"]],
+["Frutas",["banana","maca","laranja","mamao","manga","morango","melancia","abacaxi","abacate","uva"]],
+["Laticínios e gorduras",["queijo","minas","requeijao","leited","leite","iogurte","iogurted","azeite","margarina"]]];
+/* ---- add64: "Alimentos em gramas" no Diário: escolha cada alimento, digite as gramas e o app calcula kcal e proteína (TACO 4ª ed.) ---- */
+S.fb=null;
+function fbLow(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function fbRow(r){
+  var g=dNum(r.g);if(!(g>0)||!r.f)return null;
+  if(r.f==='_outro'){var k=dNum(r.ck),p=dNum(r.cp);if(!(k>0))return null;var nm=String(r.cn||'').trim()||'outro alimento';return {k:k*g/100,p:p*g/100,name:g+' g de '+nm,it:{f:'_outro',g:g,n:nm,k:k,p:p}}}
+  var f=FOODS[r.f];if(!f)return null;
+  return {k:f.k*g/100,p:f.p*g/100,name:g+' g de '+fbLow(f.n),it:{f:r.f,g:g}};
+}
+function fbCalc(fb){
+  var k=0,p=0,nm=[],it=[];
+  fb.rows.forEach(function(r){var x=fbRow(r);if(!x)return;k+=x.k;p+=x.p;nm.push(x.name);it.push(x.it)});
+  return {k:Math.round(k),p:Math.round(p*10)/10,name:nm.join(' + '),items:it};
+}
+function fbFmt(n){return String(n).replace('.',',')}
+function fbRowTxt(r){var x=fbRow(r);return x?'= '+Math.round(x.k)+' kcal · '+fbFmt(Math.round(x.p*10)/10)+' g prot.':(r.f==='_outro'&&dNum(r.g)>0&&!(dNum(r.ck)>0)?'informe as kcal por 100 g':'')}
+function fbForm(){
+  var fb=S.fb,h='<div class="mbox fbox"><div class="mbl"><b>Alimentos e gramas</b></div>';
+  fb.rows.forEach(function(r,i){
+    h+='<div class="frow"><select data-fb="f" data-i="'+i+'" aria-label="Alimento"><option value="">Escolha o alimento</option>';
+    FGROUPS.forEach(function(g){h+='<optgroup label="'+esc(g[0])+'">'+g[1].map(function(k){return '<option value="'+k+'"'+(r.f===k?' selected':'')+'>'+esc(FOODS[k].n)+'</option>'}).join('')+'</optgroup>'});
+    h+='<option value="_outro"'+(r.f==='_outro'?' selected':'')+'>Outro (informar kcal por 100 g)</option></select>';
+    h+='<input data-fb="g" data-i="'+i+'" inputmode="decimal" placeholder="gramas" value="'+esc(r.g||'')+'" aria-label="Gramas"><span class="fk" data-i="'+i+'">'+esc(fbRowTxt(r))+'</span><button class="fx" data-act="fbx" data-i="'+i+'" aria-label="Remover alimento">×</button>';
+    if(r.f==='_outro')h+='<div class="fcu"><input data-fb="cn" data-i="'+i+'" placeholder="nome" value="'+esc(r.cn||'')+'"><input data-fb="ck" data-i="'+i+'" inputmode="decimal" placeholder="kcal/100 g" value="'+esc(r.ck||'')+'"><input data-fb="cp" data-i="'+i+'" inputmode="decimal" placeholder="prot./100 g" value="'+esc(r.cp||'')+'"></div>';
+    h+='</div>';
+  });
+  var c=fbCalc(fb);
+  h+='<button class="btn" data-act="fbadd">+ Adicionar alimento</button>';
+  h+='<div class="mbt"><span class="fbn">'+(c.k>0?esc(c.name):'Escolha os alimentos e digite as gramas')+'</span><b class="fbtot">'+(c.k>0?dFmt(c.k)+' kcal · '+fbFmt(c.p)+' g prot.':'')+'</b></div>';
+  h+='<div class="sub" style="font-size:12px;color:var(--muted)">Valores por 100 g da TACO, do alimento como descrito (cozido, cru, grelhado). Pese o alimento já no estado da lista.</div>';
+  h+='<div class="hrow"><button class="btn pri" data-act="fblanc" data-d="'+fb.d+'" data-s="'+fb.s+'">Adicionar</button><button class="btn" data-act="fbclose">Voltar</button></div></div>';
+  return h;
+}
+(function(){var st=document.createElement('style');st.textContent=
+'#root .fbox .frow{display:grid;grid-template-columns:104px 1fr 36px;gap:6px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}'+
+'#root .fbox .frow select{grid-column:1/-1;width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;font-family:inherit}'+
+'#root .fbox .frow>input{min-width:0;width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;box-sizing:border-box;font-family:inherit}'+
+'#root .fbox .fk{font-size:13px;color:var(--muted);min-width:0}'+
+'#root .fbox .fx{width:36px;height:36px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0;font-size:18px;cursor:pointer}'+
+'#root .fbox .fcu{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px}#root .fbox .fcu input{min-width:0;width:100%;min-height:40px;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;box-sizing:border-box;font-family:inherit}';
+document.head.appendChild(st)})();
+var _dap64=dAddPanel;
+dAddPanel=function(d,slot){
+  if(S.fb&&S.fb.d===d&&S.fb.s===slot)return fbForm();
+  var h=_dap64(d,slot);
+  return h.replace('Montar refeição</button>','Montar refeição</button><button class="btn mbopen" data-act="fbopen" data-d="'+d+'" data-s="'+slot+'">Alimentos em gramas</button>');
+};
+var _fc64=fatClick;
+fatClick=function(a,b){
+  var ds=b&&b.dataset||{};
+  if(a==='dadd'||a==='dcancel'||a==='dopen'||a==='sau'||a==='mbopen')S.fb=null;
+  if(a==='fbopen'){S.mb=null;S.fb={d:ds.d,s:ds.s,rows:[{f:'',g:''},{f:'',g:''},{f:'',g:''}]};render();return true}
+  if(a==='fbclose'){S.fb=null;render();return true}
+  if(a==='fbadd'&&S.fb){S.fb.rows.push({f:'',g:''});render();return true}
+  if(a==='fbx'&&S.fb){S.fb.rows.splice(+ds.i,1);if(!S.fb.rows.length)S.fb.rows.push({f:'',g:''});render();return true}
+  if(a==='fblanc'&&S.fb){
+    var c=fbCalc(S.fb);if(c.k<=0)return true;
+    (S.diary[ds.d]=S.diary[ds.d]||[]).push({id:'f'+Date.now()+Math.floor(Math.random()*1e4),slot:ds.s,name:c.name.charAt(0).toUpperCase()+c.name.slice(1),kcal:c.k,prot:c.p,q:1,items:c.items});
+    S.fb=null;S.dadd=null;saveDiary();render();return true;
+  }
+  return _fc64(a,b);
+};
+function fbPaint(i){
+  var fb=S.fb;if(!fb)return;
+  var el=document.querySelector('.fk[data-i="'+i+'"]');if(el)el.textContent=fbRowTxt(fb.rows[i]);
+  var c=fbCalc(fb),n=document.querySelector('.fbn'),t=document.querySelector('.fbtot');
+  if(n)n.textContent=c.k>0?c.name:'Escolha os alimentos e digite as gramas';
+  if(t)t.textContent=c.k>0?dFmt(c.k)+' kcal · '+fbFmt(c.p)+' g prot.':'';
+}
+document.addEventListener('change',function(ev){
+  var t=ev.target;if(!t||!t.dataset||t.dataset.fb!=='f'||!S.fb)return;
+  S.fb.rows[+t.dataset.i].f=t.value;render();
+});
+document.addEventListener('input',function(ev){
+  var t=ev.target,k=t&&t.dataset&&t.dataset.fb;if(!k||k==='f'||!S.fb)return;
+  var r=S.fb.rows[+t.dataset.i];if(!r)return;r[k]=t.value;fbPaint(+t.dataset.i);
+});
+/* nutrientes do mapa: alimentos lançados por gramas entram direto (só TACO; "outro" não tem micronutrientes e fica fora) */
+var _ntp64=ntParts;
+ntParts=function(e){
+  if(!(e&&e.items&&e.items.length))return _ntp64(e);
+  var o={kc:0,fe:0,ca:0,fib:0,c:0},q=e.q||1;
+  e.items.forEach(function(it){var f=FOODS[it.f];if(!f)return;var x=it.g/100;o.kc+=f.k*x;o.fe+=f.fe*x;o.ca+=f.ca*x;o.fib+=f.fib*x;o.c+=f.c*x});
+  for(var k in o)o[k]*=q;return o;
+};
 
 render();
 
