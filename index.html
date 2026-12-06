@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="06/12 15:35 UTC"</script>
+<script>window.APPV="06/12 15:38 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4525,6 +4525,13 @@ ntParts=function(e){
     saveDiary();
   }
   lsSet('pw2-ret-1206c',1);
+})();
+/* ajuste: sushi de 05/12 recalculado por peça (~1.500 kcal, 120 g de proteína) */
+(function(){
+  if(lsGet('pw2-ret-1206d'))return;
+  Object.keys(S.diary).forEach(function(d){(S.diary[d]||[]).forEach(function(e){if(e&&e.id==='r1205a'){e.kcal=1500;e.prot=120}})});
+  saveDiary();
+  lsSet('pw2-ret-1206d',1);
 })();
 /* ---- add66: nutrientes dos lanches/cafés montados em "Montar refeição" (pão, ovos, frango, queijo, presunto, mortadela, requeijão) ---- */
 var _ntp66=ntParts;
