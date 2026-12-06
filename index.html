@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="06/12 15:22 UTC"</script>
+<script>window.APPV="06/12 15:26 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4499,9 +4499,21 @@ ntParts=function(e){
   if(lsGet('pw2-ret-1206'))return;
   var add=function(d,e){(S.diary[d]=S.diary[d]||[]).push(e)};
   add('2026-12-05',{id:'r1205a',slot:'alm',name:'Self-service de sushi, 2 pratos (estimado pela foto; sem os fritos e sem cream cheese). Por prato: 3 hosomaki, 2 uramaki e 1 sushi de tartar de salmão, 4 niguiri e ~125 g de salmão grelhado',kcal:1700,prot:129,q:1});
-  add('2026-12-06',{id:'r1206a',slot:'alm',name:'Tábua de picanha (dividida): 250 g de picanha grelhada + 50 g de torrada + 24 g de maionese + 18 g de farofa + vinagrete',kcal:1065,prot:72,q:1,
+  add('2026-12-04',{id:'r1206a',slot:'jantar',name:'Tábua de picanha (dividida): 250 g de picanha grelhada + 50 g de torrada + 24 g de maionese + 18 g de farofa + vinagrete',kcal:1065,prot:72,q:1,
     items:[{f:'_outro',g:250,n:'picanha grelhada',k:289,p:26.4},{f:'_outro',g:50,n:'torrada',k:377,p:10.5},{f:'_outro',g:24,n:'maionese',k:302,p:0.6},{f:'farinha',g:18},{f:'_outro',g:40,n:'vinagrete',k:40,p:1}]});
   saveDiary();lsSet('pw2-ret-1206',1);
+})();
+/* correção: a tábua de picanha foi o jantar de sexta (04/12), não o almoço de 06/12 */
+(function(){
+  if(lsGet('pw2-ret-1206b'))return;
+  var a=S.diary['2026-12-06']||[],i=-1;a.forEach(function(e,j){if(e&&e.id==='r1206a')i=j});
+  if(i>=0){
+    var e=a.splice(i,1)[0];if(!a.length)delete S.diary['2026-12-06'];
+    e.slot='jantar';var b=S.diary['2026-12-04']=S.diary['2026-12-04']||[];
+    if(!b.some(function(x){return x&&x.id==='r1206a'}))b.push(e);
+    saveDiary();
+  }
+  lsSet('pw2-ret-1206b',1);
 })();
 /* ---- add66: nutrientes dos lanches/cafés montados em "Montar refeição" (pão, ovos, frango, queijo, presunto, mortadela, requeijão) ---- */
 var _ntp66=ntParts;
