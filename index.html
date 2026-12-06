@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="06/12 15:17 UTC"</script>
+<script>window.APPV="06/12 15:22 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3604,12 +3604,13 @@ document.head.appendChild(st)})();
 var MB_PAO={frances:{n:'Pão francês',k:150,p:4.5},leite:{n:'Pão de leite',k:150,p:4.5},forma:{n:'Pão de forma (fatia)',k:65,p:2},integral:{n:'Pão integral (fatia)',k:60,p:2.5},outro:{n:'Outro pão',k:150,p:4}};
 var MB_AZ={'0':{n:'',k:0},spray:{n:'azeite em spray',k:10},colher:{n:'1 colher de chá de azeite',k:40}};
 var MB_PROT={frango:{n:'frango',k:164,p:31},moida:{n:'carne moída',k:215,p:26},patinho:{n:'patinho/bife grelhado',k:190,p:32}};
+var MB_FRIO={pres:{k:14.1,p:2.1},mort:{k:53.8,p:2.4}};/* TACO por 100 g: presunto sem capa 94 kcal, mortadela 269 kcal, requeijão cremoso 257 kcal; fatia de presunto ≈ 15 g, de mortadela ≈ 20 g */
 var MB_MARG={k:4.6};/* Becel zero lactose: 46 kcal por 10 g (tabela da embalagem), sem proteína relevante */
 var MB_OVO={k:70,p:6},MB_QJ={k:60,p:4.4};/* fatia de 20 g de mussarela */
 S.mb=null;
 function mbDef(slot){
-  if(slot==='cafe')return {k:'cafe',pao:'frances',np:1,pk:150,ovos:2,qj:0,az:'0',fr:0,mg:0};
-  if(slot==='lanche')return {k:'cafe',pao:'leite',np:1,pk:150,ovos:0,qj:0,az:'0',fr:0,mg:5};
+  if(slot==='cafe')return {k:'cafe',pao:'frances',np:1,pk:150,ovos:2,qj:0,az:'0',fr:0,mg:0,pres:0,mort:0,rq:'0'};
+  if(slot==='lanche')return {k:'cafe',pao:'leite',np:1,pk:150,ovos:0,qj:0,az:'0',fr:0,mg:5,pres:0,mort:0,rq:'0'};
   if(slot==='alm')return {k:'alm',arroz:120,feij:100,pr:'frango',pg:150,az:'colher'};
   return {k:'jantar',tipo:'pastel',n:4,rec:'frango',g:50,qj:0};
 }
@@ -3622,6 +3623,9 @@ function mbCalc(m){
     if(m.ovos>0){k+=MB_OVO.k*m.ovos;p+=MB_OVO.p*m.ovos;nm.push(m.ovos+(m.ovos===1?' ovo':' ovos'))}
     if(m.fr>0){k+=1.64*dNum(m.fr);p+=.31*dNum(m.fr);nm.push(dNum(m.fr)+' g de frango desfiado')}
     if(m.qj>0){k+=MB_QJ.k*m.qj;p+=MB_QJ.p*m.qj;nm.push((m.qj===.5?'½ fatia':m.qj===1?'1 fatia':String(m.qj).replace('.',',')+(m.qj<2?' fatia':' fatias'))+' de queijo')}
+    if(+m.pres>0){k+=MB_FRIO.pres.k*m.pres;p+=MB_FRIO.pres.p*m.pres;nm.push(m.pres+(m.pres===1?' fatia':' fatias')+' de presunto')}
+    if(+m.mort>0){k+=MB_FRIO.mort.k*m.mort;p+=MB_FRIO.mort.p*m.mort;nm.push(m.mort+(m.mort===1?' fatia':' fatias')+' de mortadela')}
+    if(dNum(m.rq)>0){k+=2.57*dNum(m.rq);p+=.096*dNum(m.rq);nm.push(dNum(m.rq)+' g de requeijão')}
     if(dNum(m.mg)>0){k+=MB_MARG.k*dNum(m.mg);nm.push(dNum(m.mg)+' g de margarina Becel zero lactose')}
     var az=MB_AZ[m.az];if(az&&az.k){k+=az.k;nm.push(az.n)}else if(nm.length&&m.k==='cafe'&&m.s!=='lanche'&&!dNum(m.mg))nm.push('sem azeite');
   }else if(m.k==='alm'){
@@ -3664,7 +3668,7 @@ function mbForm(d,slot){
   if(m.k==='cafe'){
     h+=mbSel('pao',m.pao,[['frances','Pão francês'],['leite','Pão de leite'],['forma','Pão de forma (fatia)'],['integral','Pão integral (fatia)'],['outro','Outro pão']],'PÃO');
     if(m.pao==='outro')h+=mbNum('pk',m.pk,'KCAL POR UNIDADE DO PÃO');
-    h+=mbStepper('np',m.np,0,8,1,'Quantidade de pão')+mbStepper('ovos',m.ovos,0,8,1,'Ovos')+mbStepper('qj',m.qj,0,6,.5,'Queijo (fatias de 20 g)');
+    h+=mbStepper('np',m.np,0,8,1,'Quantidade de pão')+mbStepper('ovos',m.ovos,0,8,1,'Ovos')+mbStepper('qj',m.qj,0,6,.5,'Queijo (fatias de 20 g)')+mbStepper('pres',m.pres,0,8,1,'Presunto (fatias de ~15 g)')+mbStepper('mort',m.mort,0,8,1,'Mortadela (fatias de ~20 g)')+mbSel('rq',m.rq,[['0','Sem requeijão'],['10','1 colher de chá (~10 g)'],['20','1 colher de sobremesa (~20 g)'],['30','1 colher de sopa (~30 g)'],['60','2 colheres de sopa (~60 g)']],'REQUEIJÃO NO PÃO');
     h+=mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE')+mbNum('mg',m.mg||'','MARGARINA (G) · 1 COLHER DE CHÁ ≈ 5 G')+mbNum('fr',m.fr||'','FRANGO DESFIADO (G), SE TEVE');
   }else if(m.k==='alm'){
     h+=mbNum('arroz',m.arroz,'ARROZ COZIDO (G)')+mbNum('feij',m.feij,'FEIJÃO COZIDO (G)')+mbSel('pr',m.pr,[['frango','Frango grelhado'],['moida','Carne moída'],['patinho','Patinho / bife grelhado']],'PROTEÍNA')+mbNum('pg',m.pg,'PROTEÍNA (G, COZIDA)')+mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE');
@@ -3874,7 +3878,7 @@ function todayStrDone(){return sessionOn(todayIso).some(function(id){var s=S.ses
 })();
 
 /* ===== Mapa de nutrientes (TACO 4ª ed., NEPA/UNICAMP 2011, por 100 g) ===== */
-var TACO={arroz:["Arroz, tipo 1, cozido", 128, 0.1, 4, 1.6, 0],feijao:["Feijão, carioca, cozido", 76, 1.3, 27, 8.5, 0],frango:["Frango, peito, sem pele, grelhado", 159, 0.3, 5, 0, 0],ovo:["Ovo, de galinha, inteiro, cozido/10minutos", 146, 1.5, 49, 0, 0],paofr:["Pão, trigo, francês", 300, 1.0, 16, 2.3, 0],queijo:["Queijo, mozarela", 330, 0.3, 875, 0, 0],banana:["Banana, prata, crua", 98, 0.4, 8, 2.0, 21.6],carne:["Carne, bovina, acém, moído, cozido", 212, 2.7, 4, 0, 0],pastel:["Pastel, massa, crua", 310, 1.1, 13, 1.4, 0],patinho:["Carne, bovina, patinho, sem gordura, cru", 133, 1.8, 3, 0, 0],frangocru:["Frango, peito, sem pele, cru", 119, 0.4, 7, 0, 0],batata:["Batata, inglesa, cozida", 52, 0.2, 4, 1.3, 3.8],alface:["Alface, crespa, crua", 11, 0.4, 38, 1.8, 15.6],tomate:["Tomate, com semente, cru", 15, 0.2, 7, 1.2, 21.2]};/* [descrição, kcal, ferro mg, cálcio mg, fibra g, vit. C mg] */
+var TACO={arroz:["Arroz, tipo 1, cozido", 128, 0.1, 4, 1.6, 0],feijao:["Feijão, carioca, cozido", 76, 1.3, 27, 8.5, 0],frango:["Frango, peito, sem pele, grelhado", 159, 0.3, 5, 0, 0],ovo:["Ovo, de galinha, inteiro, cozido/10minutos", 146, 1.5, 49, 0, 0],paofr:["Pão, trigo, francês", 300, 1.0, 16, 2.3, 0],queijo:["Queijo, mozarela", 330, 0.3, 875, 0, 0],banana:["Banana, prata, crua", 98, 0.4, 8, 2.0, 21.6],carne:["Carne, bovina, acém, moído, cozido", 212, 2.7, 4, 0, 0],pastel:["Pastel, massa, crua", 310, 1.1, 13, 1.4, 0],presunto:["Presunto, sem capa de gordura", 94, 0.8, 23, 0, 0],mortadela:["Mortadela", 269, 1.5, 67, 0, 0],requeijao:["Queijo, requeijão, cremoso", 257, 0.1, 259, 0, 0],patinho:["Carne, bovina, patinho, sem gordura, cru", 133, 1.8, 3, 0, 0],frangocru:["Frango, peito, sem pele, cru", 119, 0.4, 7, 0, 0],batata:["Batata, inglesa, cozida", 52, 0.2, 4, 1.3, 3.8],alface:["Alface, crespa, crua", 11, 0.4, 38, 1.8, 15.6],tomate:["Tomate, com semente, cru", 15, 0.2, 7, 1.2, 21.2]};/* [descrição, kcal, ferro mg, cálcio mg, fibra g, vit. C mg] */
 var NREF={fe:18,ca:1000,fib:25,c:75};/* referência geral para mulheres adultas (RDA/AI), só informativa */
 var NLAB={fe:['Ferro','mg'],ca:['Cálcio','mg'],fib:['Fibra','g'],c:['Vitamina C','mg']};
 function ntFood(k,g){var t=TACO[k];if(!t)return null;var f=g/100;return {kc:t[1]*f,fe:t[2]*f,ca:t[3]*f,fib:t[4]*f,c:t[5]*f}}
@@ -4499,6 +4503,22 @@ ntParts=function(e){
     items:[{f:'_outro',g:250,n:'picanha grelhada',k:289,p:26.4},{f:'_outro',g:50,n:'torrada',k:377,p:10.5},{f:'_outro',g:24,n:'maionese',k:302,p:0.6},{f:'farinha',g:18},{f:'_outro',g:40,n:'vinagrete',k:40,p:1}]});
   saveDiary();lsSet('pw2-ret-1206',1);
 })();
+/* ---- add66: nutrientes dos lanches/cafés montados em "Montar refeição" (pão, ovos, frango, queijo, presunto, mortadela, requeijão) ---- */
+var _ntp66=ntParts;
+ntParts=function(e){
+  var o=_ntp66(e);
+  if(!e||o.kc>0||e.items)return o;
+  var n=ntNorm(e.name||''),p=[],m,any=false;
+  if(m=n.match(/(?:(\d+) × )?pao (frances|de leite|de forma|integral)/)){var u=+(m[1]||1);p.push(ntFood('paofr',u*(m[2]==='frances'||m[2]==='de leite'?50:25)));any=true}
+  if(m=n.match(/(\d+) ovos?\b/)){p.push(ntFood('ovo',50*(+m[1])));any=true}
+  if(m=n.match(/(\d+) g de frango desfiado/)){p.push(ntFood('frango',+m[1]));any=true}
+  if(m=n.match(/(½|1\/2|\d+(?:,\d+)?) fatias? de queijo/)){var f=m[1]==='½'||m[1]==='1/2'?.5:+m[1].replace(',','.');p.push(ntFood('queijo',20*f));any=true}
+  if(m=n.match(/(\d+) fatias? de presunto/)){p.push(ntFood('presunto',15*(+m[1])));any=true}
+  if(m=n.match(/(\d+) fatias? de mortadela/)){p.push(ntFood('mortadela',20*(+m[1])));any=true}
+  if(m=n.match(/(\d+(?:,\d+)?) g de requeijao/)){p.push(ntFood('requeijao',+m[1].replace(',','.')));any=true}
+  if(!any)return o;
+  var r=ntSum(p),q=e.q||1;for(var k in r)r[k]*=q;return r;
+};
 
 render();
 
