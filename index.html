@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="08/12 16:28 UTC"</script>
+<script>window.APPV="08/12 18:35 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4606,6 +4606,28 @@ viewActive=function(){
   ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
   document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 })();
+/* ---- add69: Sobremesa como refeição própria no Diário, com atalhos de sobremesas leves ---- */
+if(!DSLOT.some(function(x){return x[0]==='sobr'}))DSLOT.push(['sobr','Sobremesa']);
+NSLOT.sobr='Sobremesa';
+/* valores por TACO 4 (frutas, bolo de coco), rótulo do iogurte Vigor Grego Zero (50 kcal e 6,8 g por pote de 90 g) e estimativas para o que não tem tabela */
+[
+ {n:'Melancia (300 g)',k:99,p:2.7},
+ {n:'Morangos (150 g)',k:45,p:1.4},
+ {n:'Mamão papaia (½ unidade, ~150 g)',k:60,p:0.8},
+ {n:'Iogurte grego zero lactose (1 pote, 90 g) + 100 g de morango',k:80,p:7.7},
+ {n:'Iogurte grego zero lactose (1 pote, 90 g) + 150 g de mamão',k:110,p:7.6},
+ {n:'Gelatina diet (1 pote, ~100 g; confira a embalagem)',k:10,p:1},
+ {n:'Mousse light: 1 pote de iogurte grego zero lactose + 1 colher de sobremesa de cacau em pó sem açúcar',k:68,p:8.4},
+ {n:'Chocolate meio amargo (2 quadradinhos, ~20 g)',k:110,p:2},
+ {n:'Brigadeiro tradicional (1 un.)',k:75,p:1},
+ {n:'Bolo de abacaxi com coco (1 fatia, ~80 g; estimativa)',k:270,p:4}
+].forEach(function(p){p.s='sobr';DPRE.push(p)});
+var _dap69=dAddPanel;
+dAddPanel=function(d,slot){
+  var h=_dap69(d,slot);
+  if(slot==='sobr')h=h.replace(/<button class="btn mbopen" data-act="mbopen"[^>]*>Montar refeição<\/button>/,'');
+  return h;
+};
 
 render();
 
