@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="08/12 16:01 UTC"</script>
+<script>window.APPV="08/12 16:09 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4540,6 +4540,16 @@ ntParts=function(e){
   Object.keys(S.diary).forEach(function(d){(S.diary[d]||[]).forEach(function(e){if(e&&e.id==='r1205a'){e.kcal=1500;e.prot=120}})});
   saveDiary();
   lsSet('pw2-ret-1206d',1);
+})();
+/* hambúrguer de delivery no jantar de domingo 06/12 (estimado pelos ingredientes do cardápio) */
+(function(){
+  if(lsGet('pw2-ret-1208a'))return;
+  var d='2026-12-06',a=S.diary[d]=S.diary[d]||[];
+  if(!a.some(function(e){return e&&e.id==='r1208a'})){
+    a.push({id:'r1208a',slot:'jantar',name:'Hambúrguer artesanal (pão, burger ~120 g, cheddar, molho Tasty, alface, tomate e cebola roxa; estimado pelo cardápio, sem batata)',kcal:690,prot:32,q:1});
+    saveDiary();
+  }
+  lsSet('pw2-ret-1208a',1);
 })();
 /* ---- add66: nutrientes dos lanches/cafés montados em "Montar refeição" (pão, ovos, frango, queijo, presunto, mortadela, requeijão) ---- */
 var _ntp66=ntParts;
