@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="08/12 16:19 UTC"</script>
+<script>window.APPV="08/12 16:28 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4595,6 +4595,17 @@ viewActive=function(){
     return h.slice(0,a)+newAhead+'<div class="dtr">'+dots+btn+'</div>'+after;
   }catch(e){return h}
 };
+/* ---- add68: tela travada no celular (sem zoom por duplo toque nem por pinça) ---- */
+(function(){
+  try{
+    var m=document.querySelector('meta[name=viewport]');
+    var c='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
+    if(m)m.setAttribute('content',c);else{m=document.createElement('meta');m.name='viewport';m.content=c;document.head.appendChild(m)}
+  }catch(e){}
+  var st=document.createElement('style');st.textContent='html,body,#root,button,a,input,select,textarea,label{touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}';document.head.appendChild(st);
+  ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+})();
 
 render();
 
