@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="06/12 15:38 UTC"</script>
+<script>window.APPV="08/12 15:42 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2677,7 +2677,8 @@ var DPRE=[
   {n:'½ Massa com Grana Padano + carne com redução de vinho (restaurante)',k:575,p:30,s:'alm'},
   {n:'Panelinha de cookie com Nutella e sorvete, ≈ 40% (restaurante)',k:550,p:8,s:'jantar'},
   {n:'Pão de leite (50 g) + 2 ovos sem azeite',k:290,p:18,s:'cafe'},
-  {n:'Hambúrguer caseiro de patinho (150 g cru) + pão francês + 1 fatia de queijo + salada (airfryer)',k:425,p:43,s:'jantar'}
+  {n:'Hambúrguer caseiro de patinho (150 g cru) + pão francês + 1 fatia de queijo + salada (airfryer)',k:425,p:43,s:'jantar'},
+  {n:'Iogurte grego zero lactose, sem açúcar (1 pote, 90 g)',k:50,p:7,s:'lanche'}
 ];
 /* dia 26/11/2026: refeições que você contou, já preenchidas uma única vez (estimativas; edite à vontade) */
 (function(){
@@ -3609,8 +3610,8 @@ var MB_MARG={k:4.6};/* Becel zero lactose: 46 kcal por 10 g (tabela da embalagem
 var MB_OVO={k:70,p:6},MB_QJ={k:60,p:4.4};/* fatia de 20 g de mussarela */
 S.mb=null;
 function mbDef(slot){
-  if(slot==='cafe')return {k:'cafe',pao:'frances',np:1,pk:150,ovos:2,qj:0,az:'0',fr:0,mg:0,pres:0,mort:0,rq:'0'};
-  if(slot==='lanche')return {k:'cafe',pao:'leite',np:1,pk:150,ovos:0,qj:0,az:'0',fr:0,mg:5,pres:0,mort:0,rq:'0'};
+  if(slot==='cafe')return {k:'cafe',pao:'frances',np:1,pk:150,ovos:2,qj:0,az:'0',fr:0,mg:0,pres:0,mort:0,rq:'0',cr:'0',iog:0};
+  if(slot==='lanche')return {k:'cafe',pao:'leite',np:1,pk:150,ovos:0,qj:0,az:'0',fr:0,mg:5,pres:0,mort:0,rq:'0',cr:'0',iog:0};
   if(slot==='alm')return {k:'alm',arroz:120,feij:100,pr:'frango',pg:150,az:'colher'};
   return {k:'jantar',tipo:'pastel',n:4,rec:'frango',g:50,qj:0};
 }
@@ -3626,6 +3627,8 @@ function mbCalc(m){
     if(+m.pres>0){k+=MB_FRIO.pres.k*m.pres;p+=MB_FRIO.pres.p*m.pres;nm.push(m.pres+(m.pres===1?' fatia':' fatias')+' de presunto')}
     if(+m.mort>0){k+=MB_FRIO.mort.k*m.mort;p+=MB_FRIO.mort.p*m.mort;nm.push(m.mort+(m.mort===1?' fatia':' fatias')+' de mortadela')}
     if(dNum(m.rq)>0){k+=2.57*dNum(m.rq);p+=.096*dNum(m.rq);nm.push(dNum(m.rq)+' g de requeijão')}
+    if(dNum(m.cr)>0){k+=1.04*dNum(m.cr);p+=.096*dNum(m.cr);nm.push(dNum(m.cr)+' g de creme de ricota zero lactose')}/* Polenghi: 104 kcal e 9,6 g de proteína por 100 g (rótulo) */
+    if(+m.iog>0){k+=50*m.iog;p+=6.8*m.iog;nm.push((m.iog===1?'1 pote':m.iog+' potes')+' de iogurte grego zero lactose (90 g)')}/* Vigor Grego Zero: 50 kcal e 6,8 g de proteína por pote de 90 g (rótulo) */
     if(dNum(m.mg)>0){k+=MB_MARG.k*dNum(m.mg);nm.push(dNum(m.mg)+' g de margarina Becel zero lactose')}
     var az=MB_AZ[m.az];if(az&&az.k){k+=az.k;nm.push(az.n)}else if(nm.length&&m.k==='cafe'&&m.s!=='lanche'&&!dNum(m.mg))nm.push('sem azeite');
   }else if(m.k==='alm'){
@@ -3668,7 +3671,7 @@ function mbForm(d,slot){
   if(m.k==='cafe'){
     h+=mbSel('pao',m.pao,[['frances','Pão francês'],['leite','Pão de leite'],['forma','Pão de forma (fatia)'],['integral','Pão integral (fatia)'],['outro','Outro pão']],'PÃO');
     if(m.pao==='outro')h+=mbNum('pk',m.pk,'KCAL POR UNIDADE DO PÃO');
-    h+=mbStepper('np',m.np,0,8,1,'Quantidade de pão')+mbStepper('ovos',m.ovos,0,8,1,'Ovos')+mbStepper('qj',m.qj,0,6,.5,'Queijo (fatias de 20 g)')+mbStepper('pres',m.pres,0,8,1,'Presunto (fatias de ~15 g)')+mbStepper('mort',m.mort,0,8,1,'Mortadela (fatias de ~20 g)')+mbSel('rq',m.rq,[['0','Sem requeijão'],['10','1 colher de chá (~10 g)'],['20','1 colher de sobremesa (~20 g)'],['30','1 colher de sopa (~30 g)'],['60','2 colheres de sopa (~60 g)']],'REQUEIJÃO NO PÃO');
+    h+=mbStepper('np',m.np,0,8,1,'Quantidade de pão')+mbStepper('ovos',m.ovos,0,8,1,'Ovos')+mbStepper('qj',m.qj,0,6,.5,'Queijo (fatias de 20 g)')+mbStepper('pres',m.pres,0,8,1,'Presunto (fatias de ~15 g)')+mbStepper('mort',m.mort,0,8,1,'Mortadela (fatias de ~20 g)')+mbSel('rq',m.rq,[['0','Sem requeijão'],['10','1 colher de chá (~10 g)'],['20','1 colher de sobremesa (~20 g)'],['30','1 colher de sopa (~30 g)'],['60','2 colheres de sopa (~60 g)']],'REQUEIJÃO NO PÃO')+mbSel('cr',m.cr,[['0','Sem creme de ricota'],['15','½ colher de sopa (~15 g)'],['30','1 colher de sopa (~30 g)'],['45','1½ colher de sopa (~45 g)'],['60','2 colheres de sopa (~60 g)']],'CREME DE RICOTA ZERO LACTOSE NO PÃO')+(slot==='lanche'?mbStepper('iog',m.iog,0,3,1,'Iogurte grego zero lactose (pote de 90 g)'):'');
     h+=mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE')+mbNum('mg',m.mg||'','MARGARINA (G) · 1 COLHER DE CHÁ ≈ 5 G')+mbNum('fr',m.fr||'','FRANGO DESFIADO (G), SE TEVE');
   }else if(m.k==='alm'){
     h+=mbNum('arroz',m.arroz,'ARROZ COZIDO (G)')+mbNum('feij',m.feij,'FEIJÃO COZIDO (G)')+mbSel('pr',m.pr,[['frango','Frango grelhado'],['moida','Carne moída'],['patinho','Patinho / bife grelhado']],'PROTEÍNA')+mbNum('pg',m.pg,'PROTEÍNA (G, COZIDA)')+mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE');
