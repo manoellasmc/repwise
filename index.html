@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="08/12 16:09 UTC"</script>
+<script>window.APPV="08/12 16:19 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4566,6 +4566,34 @@ ntParts=function(e){
   if(m=n.match(/(\d+(?:,\d+)?) g de requeijao/)){p.push(ntFood('requeijao',+m[1].replace(',','.')));any=true}
   if(!any)return o;
   var r=ntSum(p),q=e.q||1;for(var k in r)r[k]*=q;return r;
+};
+/* ---- add67: topo do treino em andamento mais compacto (2 linhas: título + kcal + botões; barrinhas + lista) ---- */
+(function(){var st=document.createElement('style');st.textContent='#root .ahc{gap:8px;flex-wrap:nowrap;margin-bottom:2px}#root .ahc .kicker{font-size:11px;white-space:nowrap;min-width:0}#root .ahc .btn.sm{min-height:34px;padding:0 12px;font-size:13px;white-space:nowrap}#root .ahc .aktot{font-size:12px;color:var(--muted);white-space:nowrap}#root .ahc .aktot b{color:var(--ink)}#root .dtr{display:flex;align-items:center;gap:8px;margin:4px 0 8px}#root .dtr .dots{flex:1;flex-wrap:nowrap;min-width:0}#root .dtr .dots i{flex:1;min-width:0;width:auto}#root .dtr .dtl{min-height:36px;min-width:36px;padding:0 6px;font-size:18px;line-height:1}';document.head.appendChild(st)})();
+function c67end(h,a){var d=0,re=/<div\b|<\/div>/g,m;re.lastIndex=a;while((m=re.exec(h))){if(m[0]==='</div>'){d--;if(d===0)return m.index+6}else d++}return -1}
+var _va67=viewActive;
+viewActive=function(){
+  var h=_va67();
+  try{
+    if(!S.active||S.td&&S.td.on)return h;
+    var a=h.indexOf('<div class="ahead">');if(a<0)return h;
+    var ae=c67end(h,a);if(ae<0)return h;
+    var ahead=h.slice(a,ae),rest=h.slice(ae),kc='';
+    if(rest.indexOf('<div class="aktot"')===0){
+      var te=c67end(rest,0);var tm=rest.slice(0,te).match(/<b[^>]*>([^<]*kcal)<\/b>/);
+      if(tm)kc='<span class="aktot" title="queimadas até agora" aria-label="'+tm[1]+' queimadas até agora">≈ <b>'+tm[1]+'</b></span>';
+      rest=rest.slice(te);
+    }
+    var inner=ahead.slice('<div class="ahead">'.length,-6);
+    var ke=c67end(inner,0);if(ke<0)return h;
+    var newAhead='<div class="ahead ahc">'+inner.slice(0,ke)+kc+inner.slice(ke)+'</div>';
+    var d0=rest.indexOf('<div class="dots">');
+    if(d0!==0)return h.slice(0,a)+newAhead+rest;
+    var d1=rest.indexOf('</div>',d0)+6;
+    var dots=rest.slice(d0,d1),after=rest.slice(d1),btn='';
+    var m=after.match(/^<div><button class="xlink" data-act="exlist"[^>]*>[^<]*<\/button><\/div>/);
+    if(m){btn='<button class="xlink dtl" data-act="exlist" aria-label="'+(S.exlist?'Fechar lista de exercícios':'Ver todos os exercícios')+'" title="Ver todos os exercícios">'+(S.exlist?'▲':'☰')+'</button>';after=after.slice(m[0].length)}
+    return h.slice(0,a)+newAhead+'<div class="dtr">'+dots+btn+'</div>'+after;
+  }catch(e){return h}
 };
 
 render();
