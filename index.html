@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="08/12 15:57 UTC"</script>
+<script>window.APPV="08/12 15:58 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3604,7 +3604,7 @@ document.head.appendChild(st)})();
 /* ---- add52: Diário calórico → "Montar refeição" (café, almoço, jantar) com pão/ovos/queijo/azeite, pastéis e mini pizzas, prato do almoço ---- */
 var MB_PAO={frances:{n:'Pão francês',k:150,p:4.5},leite:{n:'Pão de leite',k:150,p:4.5},forma:{n:'Pão de forma (fatia)',k:65,p:2},integral:{n:'Pão integral (fatia)',k:60,p:2.5},outro:{n:'Outro pão',k:150,p:4}};
 var MB_AZ={'0':{n:'',k:0},spray:{n:'azeite em spray',k:10},colher:{n:'1 colher de chá de azeite',k:40}};
-var MB_PROT={frango:{n:'frango',k:164,p:31},moida:{n:'carne moída',k:215,p:26},patinho:{n:'patinho/bife grelhado',k:190,p:32}};
+var MB_PROT={frango:{n:'frango',k:164,p:31},moida:{n:'carne moída',k:215,p:26},patinho:{n:'patinho/bife grelhado',k:190,p:32},parm:{n:'frango à parmegiana',k:217,p:23.4},coxsp:{n:'coxa e sobrecoxa sem pele',k:200,p:28},coxcp:{n:'coxa e sobrecoxa com pele (assada)',k:238,p:28.6},musc:{n:'músculo cozido/desfiado',k:194,p:31.2}};/* TACO 4: músculo cozido 194 kcal; coxa sem pele cozida 167 e sobrecoxa sem pele assada 233 (média 200); com pele assadas 215 e 260 (média 238). Parmegiana (estimativa por 100 g do prato): 100 g de filé à milanesa (221 kcal) + 30 g de mussarela + 20 g de molho em 150 g = 217 kcal e 23,4 g de proteína */
 var MB_FRIO={pres:{k:14.1,p:2.1},mort:{k:53.8,p:2.4}};/* TACO por 100 g: presunto sem capa 94 kcal, mortadela 269 kcal, requeijão cremoso 257 kcal; fatia de presunto ≈ 15 g, de mortadela ≈ 20 g */
 var MB_MARG={k:4.6};/* Becel zero lactose: 46 kcal por 10 g (tabela da embalagem), sem proteína relevante */
 var MB_OVO={k:70,p:6},MB_QJ={k:60,p:4.4};/* fatia de 20 g de mussarela */
@@ -3675,7 +3675,7 @@ function mbForm(d,slot){
     h+=mbStepper('np',m.np,0,8,1,'Quantidade de pão')+mbStepper('ovos',m.ovos,0,8,1,'Ovos')+mbStepper('qj',m.qj,0,6,.5,'Queijo (fatias de 20 g)')+mbStepper('pres',m.pres,0,8,1,'Presunto (fatias de ~15 g)')+mbStepper('mort',m.mort,0,8,1,'Mortadela (fatias de ~20 g)')+mbSel('rq',m.rq,[['0','Sem requeijão'],['10','1 colher de chá (~10 g)'],['20','1 colher de sobremesa (~20 g)'],['30','1 colher de sopa (~30 g)'],['60','2 colheres de sopa (~60 g)']],'REQUEIJÃO NO PÃO')+mbSel('cr',m.cr,[['0','Sem creme de ricota'],['15','½ colher de sopa (~15 g)'],['30','1 colher de sopa (~30 g)'],['45','1½ colher de sopa (~45 g)'],['60','2 colheres de sopa (~60 g)']],'CREME DE RICOTA ZERO LACTOSE NO PÃO')+(slot==='lanche'?mbStepper('iog',m.iog,0,3,1,'Iogurte grego zero lactose (pote de 90 g)')+mbSel('pip',m.pip,[['0','Sem pipoca'],['0.25','¼ do pote de 3 L'],['0.5','½ pote de 3 L'],['0.75','¾ do pote de 3 L'],['1','Pote de 3 L cheio']],'PIPOCA (POTE DE 3 L)')+mbSel('pipo',m.pipo,[['0','Pipoca sem óleo (pipoqueira/ar)'],['1','Pipoca com óleo ou manteiga']],'PREPARO DA PIPOCA'):'');
     h+=mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE')+mbNum('mg',m.mg||'','MARGARINA (G) · 1 COLHER DE CHÁ ≈ 5 G')+mbNum('fr',m.fr||'','FRANGO DESFIADO (G), SE TEVE');
   }else if(m.k==='alm'){
-    h+=mbNum('arroz',m.arroz,'ARROZ COZIDO (G)')+mbNum('feij',m.feij,'FEIJÃO COZIDO (G)')+mbSel('pr',m.pr,[['frango','Frango grelhado'],['moida','Carne moída'],['patinho','Patinho / bife grelhado']],'PROTEÍNA')+mbNum('pg',m.pg,'PROTEÍNA (G, COZIDA)')+mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE');
+    h+=mbNum('arroz',m.arroz,'ARROZ COZIDO (G)')+mbNum('feij',m.feij,'FEIJÃO COZIDO (G)')+mbSel('pr',m.pr,[['frango','Frango grelhado'],['moida','Carne moída'],['patinho','Patinho / bife grelhado'],['parm','Frango à parmegiana'],['coxsp','Coxa e sobrecoxa sem pele'],['coxcp','Coxa e sobrecoxa com pele (assada)'],['musc','Músculo cozido ou desfiado']],'PROTEÍNA')+mbNum('pg',m.pg,'PROTEÍNA (G, COZIDA, SEM OSSO)')+mbSel('az',m.az,[['0','Sem azeite'],['spray','Azeite em spray'],['colher','1 colher de chá']],'AZEITE');
   }else{
     if(m.tipo==='burger'){
       h+=mbSel('tipo',m.tipo,[['pastel','Mini pastel (airfryer)'],['pizza','Mini pizza'],['burger','Hambúrguer caseiro']],'O QUE FOI')+mbSel('bc',m.bc,[['patinho','Patinho moído'],['frango','Frango moído']],'CARNE')+mbNum('bg',m.bg,'CARNE CRUA (G)')+mbSel('bp',m.bp,[['frances','Pão francês'],['meio','½ pão francês'],['0','Sem pão']],'PÃO')+mbSel('qj',m.qj,[['0','Sem queijo'],['0.5','½ fatia (10 g)'],['1','1 fatia (20 g)']],'QUEIJO')+mbStepper('bo',m.bo,0,3,1,'Ovo por cima')+mbNum('bat',m.bat||'','BATATA (G), SE TEVE')+mbSel('sal',m.sal,[['1','Com salada'],['0','Sem salada']],'SALADA');
@@ -4368,6 +4368,9 @@ var FOODS={"arroz":{n:"Arroz branco cozido",k:128.0,p:2.5,fe:0.1,ca:4.0,fib:1.6,
 "frango":{n:"Peito de frango grelhado",k:159.0,p:32.0,fe:0.3,ca:5.0,fib:0.0,c:0.0},
 "frangoc":{n:"Peito de frango cozido",k:163.0,p:31.5,fe:0.3,ca:6.0,fib:0.0,c:0.0},
 "frangocru":{n:"Peito de frango cru",k:119.0,p:21.5,fe:0.4,ca:7.0,fib:0.0,c:0.0},
+"musculo":{n:"Músculo bovino cozido (ou desfiado)",k:194.0,p:31.2,fe:2.4,ca:5.0,fib:0.0,c:0.0},
+"coxa":{n:"Coxa de frango sem pele cozida",k:167.0,p:26.9,fe:0.8,ca:12.0,fib:0.0,c:0.0},
+"milanesa":{n:"Filé de frango à milanesa",k:221.0,p:28.5,fe:1.1,ca:9.0,fib:1.1,c:0.0},
 "sobrecoxa":{n:"Sobrecoxa de frango sem pele assada",k:233.0,p:29.2,fe:1.2,ca:12.0,fib:0.0,c:0.0},
 "patinhog":{n:"Patinho grelhado",k:219.0,p:35.9,fe:3.0,ca:5.0,fib:0.0,c:0.0},
 "patinho":{n:"Patinho cru",k:133.0,p:21.7,fe:1.8,ca:3.0,fib:0.0,c:0.0},
@@ -4409,7 +4412,7 @@ var FOODS={"arroz":{n:"Arroz branco cozido",k:128.0,p:2.5,fe:0.1,ca:4.0,fib:1.6,
 "azeite":{n:"Azeite de oliva",k:884.0,p:0.0,fe:0.0,ca:0.0,fib:0.0,c:0.0},
 "margarina":{n:"Margarina com sal",k:596.0,p:0.0,fe:0.1,ca:6.0,fib:0.0,c:0.0}};
 var FGROUPS=[["Arroz, feijão e acompanhamentos",["arroz","arrozi","feijao","feijaop","lentilha","batata","batatad","mandioca","macarrao","cuscuz","farinha","aveia","paofr","paoint"]],
-["Carnes, ovos e peixes",["frango","frangoc","frangocru","sobrecoxa","patinhog","patinho","acem","contra","ovo","ovof","merluza","atum","sardinha"]],
+["Carnes, ovos e peixes",["frango","frangoc","frangocru","sobrecoxa","coxa","musculo","milanesa","patinhog","patinho","acem","contra","ovo","ovof","merluza","atum","sardinha"]],
 ["Legumes e verduras",["tomate","alface","pepino","cenouraco","brocolis","abobrinha","couve","beterraba","repolho","chuchu","couvef"]],
 ["Frutas",["banana","maca","laranja","mamao","manga","morango","melancia","abacaxi","abacate","uva"]],
 ["Laticínios e gorduras",["queijo","minas","requeijao","leited","leite","iogurte","iogurted","azeite","margarina"]]];
