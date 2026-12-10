@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="08/12 18:35 UTC"</script>
+<script>window.APPV="10/12 15:40 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4628,6 +4628,36 @@ dAddPanel=function(d,slot){
   if(slot==='sobr')h=h.replace(/<button class="btn mbopen" data-act="mbopen"[^>]*>Montar refeição<\/button>/,'');
   return h;
 };
+/* ---- add70: tempo médio de cada dia de academia (média dos treinos concluídos; sem histórico, estimativa pelo plano) ---- */
+function durHist(f){
+  try{
+    var tt=fichaTitle(f),arr=[];
+    Object.keys(S.ses).forEach(function(id){
+      var s=S.ses[id];if(!s||!s.fin||isCircuit(f)!==isCircuit(sesFicha(s)||f))return;
+      var m=sesMin(s);if(!m)return;
+      var g=getFicha(s.fichaId),t2=g?fichaTitle(g):s.fn;
+      if(s.fichaId===f.id||(tt&&t2===tt))arr.push({d:s.date||id,m:m});
+    });
+    arr.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+    return arr.slice(-5).map(function(x){return x.m});
+  }catch(e){return []}
+}
+function durMin(f){
+  var h=durHist(f);
+  if(h.length)return {m:h.reduce(function(a,b){return a+b},0)/h.length,n:h.length,real:true};
+  try{var q=fichaKcal(f,kgNow()||62,null);if(q&&q.total>0)return {m:q.total,n:0,real:false}}catch(e){}
+  return null;
+}
+function durTag(f){
+  if(!f)return '';
+  var d=durMin(f);if(!d)return '';
+  var r=Math.max(5,Math.round(d.m/5)*5);
+  return ' · <span class="dur" title="'+(d.real?(d.n===1?'Seu último treino concluído deste dia':'Média dos seus últimos '+d.n+' treinos concluídos deste dia'):'Estimativa pelo plano (séries e descanso); vira média real quando você concluir treinos')+'">≈ '+r+' min'+(d.real?'':' (est.)')+'</span>';
+}
+var _kt70=kcTag;
+kcTag=function(f){return _kt70(f)+durTag(f)};
+var _fr70=frow;
+frow=function(f,today){var h=_fr70(f,today);try{var t=durTag(f);if(t)h=h.replace(' exerc.',' exerc.'+t)}catch(e){}return h};
 
 render();
 
