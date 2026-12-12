@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="12/12 12:34 UTC"</script>
+<script>window.APPV="12/12 12:36 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4559,6 +4559,15 @@ ntParts=function(e){
   if(!a.some(function(e){return e&&e.id==='r1211b'}))a.push({id:'r1211b',slot:'sobr',name:'Gran Gateau (sobremesa de chocolate, sorvete e morangos), metade dividida (estimativa)',kcal:450,prot:6,q:1});
   saveDiary();
   lsSet('pw2-ret-1212a',1);
+})();
+/* ajuste: sem o cream cheese nas peças do combinado de 11/12 (~45 g a menos: ≈ 150 kcal e 3 g de proteína) */
+(function(){
+  if(lsGet('pw2-ret-1212b'))return;
+  Object.keys(S.diary).forEach(function(d){(S.diary[d]||[]).forEach(function(e){
+    if(e&&e.id==='r1211a'){e.kcal=700;e.prot=42;e.name=e.name.replace('metade:','metade, sem cream cheese:')}
+  })});
+  saveDiary();
+  lsSet('pw2-ret-1212b',1);
 })();
 /* ---- add66: nutrientes dos lanches/cafés montados em "Montar refeição" (pão, ovos, frango, queijo, presunto, mortadela, requeijão) ---- */
 var _ntp66=ntParts;
