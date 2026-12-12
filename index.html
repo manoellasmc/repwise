@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.APPV="10/12 16:28 UTC"</script>
+<script>window.APPV="12/12 12:34 UTC"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -4550,6 +4550,15 @@ ntParts=function(e){
     saveDiary();
   }
   lsSet('pw2-ret-1208a',1);
+})();
+/* jantar de sexta 11/12: metade de um combinado de sushi (36 un. para 2) + metade de um Gran Gateau; estimado por peça */
+(function(){
+  if(lsGet('pw2-ret-1212a'))return;
+  var d='2026-12-11',a=S.diary[d]=S.diary[d]||[];
+  if(!a.some(function(e){return e&&e.id==='r1211a'}))a.push({id:'r1211a',slot:'jantar',name:'Combinado de sushi para 2 (36 un.), metade: 6 sashimis, 2 sushis, 2 uramakis de salmão, 1 baterá, 2 jhou\'s, 2 hot roll\'s, 1 niguiri skin e 2 uramakis skin (estimado por peça)',kcal:850,prot:45,q:1});
+  if(!a.some(function(e){return e&&e.id==='r1211b'}))a.push({id:'r1211b',slot:'sobr',name:'Gran Gateau (sobremesa de chocolate, sorvete e morangos), metade dividida (estimativa)',kcal:450,prot:6,q:1});
+  saveDiary();
+  lsSet('pw2-ret-1212a',1);
 })();
 /* ---- add66: nutrientes dos lanches/cafés montados em "Montar refeição" (pão, ovos, frango, queijo, presunto, mortadela, requeijão) ---- */
 var _ntp66=ntParts;
